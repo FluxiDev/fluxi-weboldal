@@ -10,85 +10,140 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root { color-scheme: light; --black:#111; --muted:#777; --line:#e9e9e9; --soft:#f7f7f7; --sans:"Manrope",system-ui,sans-serif; --mono:"DM Mono",monospace; }
-    * { box-sizing:border-box; }
-    html { min-width:320px; min-height:100%; background:#fff; }
-    body { min-height:100svh; margin:0; display:flex; flex-direction:column; color:var(--black); background:#fff; font-family:var(--sans); }
-    .topbar { width:min(1120px,calc(100% - 64px)); height:76px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
-    .brand { display:flex; align-items:center; gap:10px; color:#111; text-decoration:none; font-size:19px; font-weight:800; letter-spacing:-1px; }
-    .brand-mark { width:32px; height:32px; display:grid; place-items:center; color:#111; background:transparent; }\n    .brand-mark svg { width:32px; height:32px; display:block; }\n    .brand-word { letter-spacing:-1px; }
-    .top-note { color:#888; font:11px var(--mono); letter-spacing:.04em; }
-    main { width:min(850px,calc(100% - 40px)); margin:auto; padding:76px 0 90px; display:flex; flex-direction:column; align-items:center; text-align:center; }
-    .tag { display:inline-flex; align-items:center; gap:8px; padding:7px 11px; border:1px solid #e8e8e8; border-radius:999px; color:#555; background:#fff; font:11px var(--mono); letter-spacing:.04em; }
-    .tag-dot { width:6px; height:6px; border-radius:50%; background:#111; }
-    .scene { width:min(410px,100%); height:170px; position:relative; margin:36px auto 4px; display:grid; place-items:center; }
-    .pixel-frame { position:relative; width:126px; height:104px; border:1px solid #e4e4e4; background:linear-gradient(135deg,#fff 50%,#f8f8f8 50%); }
-    .pixel-frame::before,.pixel-frame::after { content:""; position:absolute; width:8px; height:8px; background:#111; }
-    .pixel-frame::before { left:-4px; top:-4px; }
-    .pixel-frame::after { right:-4px; bottom:-4px; }
-    .pixel-planet { position:absolute; width:52px; height:52px; left:37px; top:25px; border-radius:50%; background:#111; }
-    .pixel-planet::before { content:""; position:absolute; width:78px; height:17px; left:-13px; top:17px; border:3px solid #111; border-left-color:transparent; border-right-color:transparent; border-radius:50%; transform:rotate(-23deg); }
-    .pixel-planet::after { content:""; position:absolute; width:10px; height:10px; top:11px; left:12px; background:#fff; box-shadow:18px 17px 0 -2px #fff; }
-    .pixel-star { position:absolute; width:5px; height:5px; background:#111; }
-    .p1 { left:48px; top:34px; } .p2 { right:52px; top:50px; width:4px;height:4px; } .p3 { left:83px; bottom:29px; width:3px;height:3px; }
-    .error-code { margin:13px 0 0; font-size:clamp(82px,16vw,142px); line-height:.9; font-weight:800; letter-spacing:-.105em; color:#111; }
-    .error-code span { display:inline-block; }
-    h1 { margin:28px 0 0; font-size:clamp(23px,4vw,32px); line-height:1.25; letter-spacing:-.055em; font-weight:700; }
-    .description { max-width:440px; margin:13px auto 0; color:#777; font-size:15px; line-height:1.8; }
-    .actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:30px; }
-    .button { min-height:48px; display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:0 20px; border:1px solid #111; border-radius:999px; color:#fff; background:#111; text-decoration:none; font:700 13px var(--sans); transition:background .18s ease,color .18s ease,transform .18s ease; }
-    .button:hover { transform:translateY(-2px); background:#333; }
-    .button.secondary { color:#111; background:#fff; border-color:#dedede; }
-    .button.secondary:hover { background:#f6f6f6; }
-    .button svg { width:16px; height:16px; }
-    .hint { margin-top:34px; color:#aaa; font:10px var(--mono); letter-spacing:.08em; text-transform:uppercase; }
-    footer { width:min(1120px,calc(100% - 64px)); min-height:66px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:14px; border-top:1px solid var(--line); color:#999; font-size:11px; }
-    footer a { color:#555; text-decoration:none; } footer a:hover { color:#111; }
-    a:focus-visible { outline:2px solid #111; outline-offset:4px; }
-    @media(max-width:560px) {
-      .topbar,footer { width:calc(100% - 36px); }
-      .topbar { height:66px; } .top-note { font-size:9px; }
-      main { width:calc(100% - 36px); padding:58px 0 64px; }
-      .scene { height:145px; margin-top:28px; }
-      .pixel-frame { transform:scale(.9); }
-      .description { font-size:14px; }
-      .actions { width:100%; flex-direction:column; align-items:center; }
-      .button { width:min(100%,290px); }
-      footer { min-height:76px; flex-direction:column; justify-content:center; padding:15px 0; text-align:center; }
+    :root{color-scheme:light;--ink:#111;--muted:#858585;--line:#e7e7e7;--mono:"DM Mono",monospace;--sans:"Manrope",system-ui,sans-serif}
+    *{box-sizing:border-box}
+    html,body{min-width:320px;min-height:100%;margin:0}
+    body{min-height:100svh;display:flex;flex-direction:column;background:#fff;color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    .topbar{width:min(1400px,calc(100% - 8vw));height:112px;margin:0 auto;display:flex;align-items:center;gap:32px}
+    .brand{display:flex;align-items:center;gap:13px;flex-shrink:0;font-size:35px;font-weight:800;letter-spacing:-2px}
+    .brand svg{width:53px;height:53px}
+    .brand-star{font-size:17px;align-self:flex-start;margin:5px 0 0 2px}
+    .header-rule{height:1px;background:#cfcfcf;flex:1;margin-left:4px}
+    .nav{display:flex;align-items:center;border:1px solid #dedede;border-radius:999px;padding:8px 13px;gap:0;box-shadow:0 1px 3px #00000008}
+    .nav a{display:flex;align-items:center;gap:10px;padding:8px 16px;font-size:14px;color:#444;white-space:nowrap}
+    .nav a+a{border-left:1px solid #d5d5d5}
+    .nav svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .nav .filled{fill:#111;stroke:#111}
+    .contact{display:flex;align-items:center;gap:12px;padding:16px 25px;border-radius:999px;background:#111;color:#fff;font-size:14px;font-weight:600;white-space:nowrap;transition:transform .2s,background .2s}
+    .contact:hover,.primary:hover{background:#333;transform:translateY(-2px)}
+    main{width:min(1400px,calc(100% - 8vw));margin:auto;min-height:580px;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:2vw;padding:26px 0 44px}
+    .copy{position:relative;z-index:2;padding:10px 0 20px}
+    .error-art{position:relative;width:min(540px,100%);height:205px;margin:0 0 28px}
+    .error-art .orbit{position:absolute;width:520px;max-width:100%;height:130px;border:9px solid #aaa;border-left-color:#777;border-right-color:transparent;border-bottom-color:transparent;border-radius:50%;transform:rotate(-17deg);top:30px;left:-4px}
+    .error-art .digits{position:absolute;left:8%;top:38px;display:flex;gap:9px;font-size:clamp(112px,13vw,178px);line-height:.82;letter-spacing:-.11em;font-weight:800;color:#080808}
+    .digits span{display:inline-block;text-shadow:1px 1px 0 #111}
+    .digits .zero{position:relative}
+    .digits .zero:after{content:"";position:absolute;inset:23% 29%;background:white}
+    h1{max-width:590px;margin:0;font-size:clamp(32px,4vw,49px);line-height:1.04;letter-spacing:-.065em;font-weight:800}
+    .description{max-width:510px;margin:19px 0 30px;color:#888;font-size:18px;line-height:1.55;font-weight:500}
+    .actions{display:flex;flex-wrap:wrap;gap:14px}
+    .button{min-height:60px;padding:0 27px;display:inline-flex;align-items:center;justify-content:center;gap:14px;border:1px solid #dedede;border-radius:999px;font-size:16px;font-weight:600;transition:transform .2s,background .2s}
+    .button svg{width:20px;height:20px;flex-shrink:0}
+    .primary{background:#111;color:#fff;border-color:#111}
+    .secondary{background:#fff;color:#333}
+    .secondary:hover{background:#f7f7f7;transform:translateY(-2px)}
+    .visual{position:relative;height:560px;min-width:0;display:flex;align-items:flex-end;justify-content:center}
+    .space{position:absolute;inset:0;overflow:hidden}
+    .planet-bg{position:absolute;width:175px;height:175px;right:4%;top:4%;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff 0 5%,#d4d4d4 6% 14%,#777 15% 18%,#bdbdbd 19% 34%,#222 35% 48%,#777 49% 62%,#252525 63% 100%);border:4px solid #111;box-shadow:inset -18px -13px 0 #0002}
+    .planet-bg:after{content:"";position:absolute;inset:25px 20px;border:9px solid #222;border-left-color:#eee;border-bottom-color:#777;border-radius:50%;transform:rotate(-35deg)}
+    .comet{position:absolute;width:260px;height:22px;right:-4%;top:20%;background:#ddd;transform:rotate(-35deg);clip-path:polygon(0 45%,100% 0,85% 50%,100% 100%)}
+    .spark{position:absolute;width:8px;height:8px;background:#111;transform:rotate(45deg)}
+    .spark:after{content:"";position:absolute;inset:-5px 3px;background:#111}
+    .sp1{left:10%;top:17%}.sp2{right:4%;top:55%;transform:scale(.6) rotate(45deg)}.sp3{left:25%;top:43%;transform:scale(.5) rotate(45deg)}.sp4{right:30%;top:9%;transform:scale(.4) rotate(45deg)}
+    .speech{position:absolute;top:21%;left:18%;z-index:3;padding:16px 22px;background:#fff;border:2px solid #111;border-radius:17px;font-size:17px;line-height:1.35;text-align:center;box-shadow:4px 4px 0 #0001}
+    .speech:after{content:"";position:absolute;bottom:-13px;left:55%;width:22px;height:22px;background:#fff;border-right:2px solid #111;border-bottom:2px solid #111;transform:rotate(45deg)}
+    .moon{position:absolute;bottom:-16px;left:0;width:100%;height:230px;background:linear-gradient(165deg,#f3f3f3 0%,#d7d7d7 55%,#aaa 100%);border:4px solid #111;border-bottom:0;border-radius:54% 46% 0 0/36% 34% 0 0;transform:rotate(-2deg);box-shadow:inset 0 12px 0 #fff8}
+    .crater{position:absolute;border-radius:50%;background:#999;border:5px solid #777;box-shadow:inset 7px 5px 0 #6665}
+    .c1{width:78px;height:36px;left:20%;top:45%}.c2{width:56px;height:26px;left:54%;top:55%}.c3{width:47px;height:22px;right:15%;top:42%}.c4{width:30px;height:15px;left:72%;top:28%}
+    .astronaut{position:absolute;z-index:4;width:min(330px,68%);height:auto;bottom:67px;left:50%;transform:translateX(-50%);filter:drop-shadow(7px 8px 0 #0002);animation:float 4s ease-in-out infinite}
+    .sign{position:absolute;z-index:5;right:9%;bottom:105px;transform:rotate(7deg)}
+    .sign-board{width:116px;height:90px;border:4px solid #111;border-radius:9px;background:#f8f8f8;display:grid;place-items:center;box-shadow:inset 0 0 0 5px #ddd}
+    .sign-board svg{width:61px;height:61px}
+    .sign-pole{width:9px;height:50px;background:#111;margin:auto}
+    .sign-foot{width:42px;height:8px;background:#111;border-radius:50%;margin:auto}
+    footer{width:min(1400px,calc(100% - 8vw));min-height:78px;margin:0 auto;border-top:1px solid #d9d9d9;display:flex;align-items:center;gap:18px;color:#999;font-size:12px}
+    .footer-logo{width:37px;height:37px}
+    .footer-divider{height:24px;width:1px;background:#bbb}
+    .footer-line{height:1px;background:#d2d2d2;flex:1;margin:0 12px}
+    .socials{display:flex;gap:10px}
+    .socials a{width:42px;height:42px;border:1px solid #ddd;border-radius:13px;display:grid;place-items:center;color:#333;transition:background .2s}
+    .socials a:hover{background:#f2f2f2}
+    .socials svg{width:20px;height:20px;fill:currentColor}
+    @keyframes float{0%,100%{transform:translate(-50%,0) rotate(-1deg)}50%{transform:translate(-50%,-10px) rotate(1deg)}}
+    @media(max-width:1050px){.topbar{gap:16px}.header-rule{display:none}.nav a{padding:8px 10px}.brand{font-size:29px}.visual{height:490px}.error-art{height:175px}.error-art .digits{font-size:clamp(105px,14vw,150px)}.description{font-size:16px}}
+    @media(max-width:760px){
+      .topbar{width:calc(100% - 36px);height:76px;justify-content:space-between}.brand{font-size:27px;gap:8px}.brand svg{width:42px;height:42px}.brand-star{font-size:13px}
+      .nav{display:none}.contact{padding:13px 18px;font-size:13px}
+      main{width:calc(100% - 40px);display:flex;flex-direction:column;align-items:stretch;gap:0;padding:50px 0 20px}
+      .copy{padding:0}.error-art{height:145px;margin-bottom:20px}.error-art .orbit{height:100px;width:95%;border-width:7px;top:24px}.error-art .digits{font-size:clamp(105px,25vw,145px);top:35px;left:7%}
+      h1{font-size:clamp(32px,8vw,43px)}.description{font-size:15px;margin:14px 0 23px}.button{min-height:54px;padding:0 19px;font-size:14px}
+      .visual{height:390px;margin-top:8px}.planet-bg{width:115px;height:115px;right:2%;top:2%}.speech{top:13%;left:4%;font-size:13px;padding:11px 15px}.astronaut{width:min(260px,70%);bottom:45px}.moon{height:165px}.sign{right:3%;bottom:78px;transform:scale(.75) rotate(7deg);transform-origin:bottom right}
+      footer{width:calc(100% - 36px);min-height:78px;gap:10px;font-size:10px;flex-wrap:wrap}.footer-line{display:none}.socials{margin-left:auto}.socials a{width:34px;height:34px}
     }
-    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; } }
+    @media(max-width:420px){.contact{padding:12px 14px}.actions{gap:9px}.button{width:100%}.visual{height:345px}.speech{left:0}.astronaut{width:72%}.sign{right:-2%;transform:scale(.62) rotate(7deg);bottom:70px}footer{justify-content:center}.socials{margin:0 0 0 5px}}
+    @media(prefers-reduced-motion:reduce){.astronaut{animation:none}.button,.contact{transition:none}}
   </style>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/" aria-label="Fluxi főoldal"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" role="img"><path d="M5 25 11.2 7h17.3l-2.1 5.2H15.8l-1.1 3.2h9.1l-1.9 5H12.8L11.2 25H5Z" fill="currentColor"/><path d="m16.2 15.2 2.2-5.8h8.1l-2.1 5.8h-8.2Z" fill="currentColor" opacity=".58"/></svg></span><span class="brand-word">fluxi</span></a>
-    <div class="top-note">404 / PAGE NOT FOUND</div>
+    <a class="brand" href="/" aria-label="Fluxi főoldal">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M7 52 20 10h39l-6 13H29l-3 8h21l-5 12H21l-3 9H7Z" fill="#111"/><path d="m31 31 5-13h19l-5 13H31Z" fill="#111"/></svg>
+      <span>Fluxi</span><span class="brand-star">✦</span>
+    </a>
+    <div class="header-rule"></div>
+    <nav class="nav" aria-label="Fő navigáció">
+      <a href="/"><svg class="filled" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Főoldal</a>
+      <a href="/#projects"><svg class="filled" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Projektek</a>
+      <a href="/#about"><svg viewBox="0 0 24 24"><path d="m8 5-7 7 7 7M16 5l7 7-7 7"/></svg>Rólunk</a>
+    </nav>
+    <a class="contact" href="/#contact"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>Kapcsolat</a>
   </header>
   <main>
-    <div class="tag"><span class="tag-dot" aria-hidden="true"></span> Úgy tűnik, eltévedtél</div>
-    <div class="scene" aria-hidden="true">
-      <span class="pixel-star p1"></span><span class="pixel-star p2"></span><span class="pixel-star p3"></span>
-      <div class="pixel-frame"><div class="pixel-planet"></div></div>
-    </div>
-    <p class="error-code" aria-label="404"><span>4</span><span>0</span><span>4</span></p>
-    <h1>Ez az oldal nem található.</h1>
-    <p class="description">Lehet, hogy a link hibás, vagy az oldal már nem létezik. Semmi gond — egy kattintással visszajuthatsz a megfelelő helyre.</p>
-    <div class="actions">
-      <a class="button" href="/">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg>
-        Vissza a főoldalra
-      </a>
-      <a class="button secondary" href="javascript:history.back()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        Előző oldal
-      </a>
-    </div>
-    <div class="hint">Fluxi · Egyszerűen tovább</div>
+    <section class="copy">
+      <div class="error-art" aria-hidden="true"><div class="orbit"></div><div class="digits"><span>4</span><span class="zero">0</span><span>4</span></div></div>
+      <h1>Hoppá! Ezt az oldalt<br>nem találjuk...</h1>
+      <p class="description">Úgy tűnik, a keresett oldal nem létezik, vagy időközben átkerült máshová.</p>
+      <div class="actions">
+        <a class="button primary" href="/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Vissza a főoldalra <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="button secondary" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>Keresés</a>
+      </div>
+    </section>
+    <section class="visual" aria-label="Pixel art űrhajós a Holdon">
+      <div class="space" aria-hidden="true"><div class="planet-bg"></div><div class="comet"></div><i class="spark sp1"></i><i class="spark sp2"></i><i class="spark sp3"></i><i class="spark sp4"></i></div>
+      <div class="speech">Ez az oldal<br>nem létezik...</div>
+      <div class="moon" aria-hidden="true"><i class="crater c1"></i><i class="crater c2"></i><i class="crater c3"></i><i class="crater c4"></i></div>
+      <svg class="astronaut" viewBox="0 0 330 310" role="img" aria-label="Fluxi űrruhás kis űrhajós">
+        <g stroke="#111" stroke-width="5" stroke-linejoin="round">
+          <path fill="#cfcfcf" d="M90 205 63 229l-4 36 28 17 37-22-3-39z"/><path fill="#eee" d="m66 237-25 16-2 27 31 7 24-19-5-25z"/>
+          <path fill="#ddd" d="m240 205 28 23 7 37-28 18-38-22 5-39z"/><path fill="#eee" d="m267 237 25 16 2 27-31 7-24-19 5-25z"/>
+          <path fill="#bcbcbc" d="M105 188q60-37 120 0l17 72q-77 49-154 0z"/>
+          <path fill="#f5f5f5" d="M111 206q-34 2-43 35l-1 32q17 19 43 7l19-43z"/><path fill="#d2d2d2" d="M219 206q34 2 43 35l1 32q-17 19-43 7l-19-43z"/>
+          <path fill="#eee" d="M103 253q-19 5-20 27l9 20q32 16 63 0l-2-26-22-17z"/><path fill="#eee" d="M227 253q19 5 20 27l-9 20q-32 16-63 0l2-26 22-17z"/>
+          <path fill="#111" d="M91 275q28 10 60-2l5 23q-29 19-66 3z"/><path fill="#111" d="M239 275q-28 10-60-2l-5 23q29 19 66 3z"/>
+          <path fill="#f7f7f7" d="M116 93q-3-47 49-51 53 4 50 51l-6 93q-44 34-88 0z"/>
+          <path fill="#111" d="M102 102q0-61 63-61t63 61v47q-5 47-63 47t-63-47z"/>
+          <path fill="#222" d="M111 103q0-51 54-51t54 51v40q-3 40-54 40t-54-40z"/>
+          <path fill="none" stroke="#fff" stroke-width="8" d="M126 81q13-20 35-22"/><path fill="none" stroke="#aaa" stroke-width="5" d="M205 89q7 13 5 29"/>
+          <path fill="#fff" stroke="none" d="m148 112 13 13-13 13 5 5 13-13 13 13 5-5-13-13 13-13-5-5-13 13-13-13z"/>
+          <path fill="#ddd" d="M99 117q-19-5-26 16l-2 26q8 17 29 10z"/><path fill="#eee" d="M231 117q19-5 26 16l2 26q-8 17-29 10z"/>
+          <path fill="#ddd" d="M137 196h58l12 52-41 24-41-24z"/><path fill="#111" d="m146 219 12-19h24l-10 14h-14l-5 11h20l-7 10h-27z"/>
+          <path fill="#aaa" d="M121 167q-8 16-3 28l17 11 12-9-9-24z"/><path fill="#aaa" d="M209 167q8 16 3 28l-17 11-12-9 9-24z"/>
+        </g>
+      </svg>
+      <div class="sign" aria-hidden="true"><div class="sign-board"><svg viewBox="0 0 64 64"><path d="M8 53 21 11h39l-6 13H30l-3 8h21l-5 12H22l-3 9H8Z" fill="#111"/></svg></div><div class="sign-pole"></div><div class="sign-foot"></div></div>
+    </section>
   </main>
   <footer>
-    <span>© <span id="year">2026</span> Fluxi. Minden jog fenntartva.</span>
-    <a href="/">fluxi.hu</a>
+    <svg class="footer-logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M7 52 20 10h39l-6 13H29l-3 8h21l-5 12H21l-3 9H7Z" fill="#111"/></svg>
+    <span class="footer-divider"></span><a href="/">Fluxi.hu</a><span class="footer-divider"></span><span>© <span id="year">2026</span> Fluxi. Minden jog fenntartva.</span>
+    <div class="footer-line"></div>
+    <div class="socials">
+      <a href="#" aria-label="Discord"><svg viewBox="0 0 24 24"><path d="M19.7 5.3A18 18 0 0 0 15.3 4l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.3C1.5 9.4.7 13.4 1.1 17.4a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.4 0l.5.4-1.9.9 1.2 2a18 18 0 0 0 5.4-2.7c.5-4.6-.8-8.6-3.2-12.1ZM8.7 14.8c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg></a>
+      <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7a3 3 0 0 0-2-2C19 4.5 12 4.5 12 4.5s-7 0-9 .5a3 3 0 0 0-2 2A31 31 0 0 0 .5 12 31 31 0 0 0 1 17a3 3 0 0 0 2 2c2 .5 9 .5 9 .5s7 0 9-.5a3 3 0 0 0 2-2 31 31 0 0 0 .5-5A31 31 0 0 0 23 7ZM9.5 15.5v-7l6 3.5-6 3.5Z"/></svg></a>
+      <a href="#" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .8a11.2 11.2 0 0 0-3.5 21.8c.6.1.8-.3.8-.6v-2.1c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 .1.7 2.2 3.8 1.5.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.3-5.1-5.5 0-1.2.4-2.1 1.1-2.9-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 3 1.1a10.5 10.5 0 0 1 5.5 0c2.1-1.4 3-1.1 3-1.1.6 1.5.2 2.6.1 2.9.7.8 1.1 1.7 1.1 2.9 0 4.2-2.6 5.2-5.1 5.5.4.3.8 1 .8 2v3c0 .3.2.7.8.6A11.2 11.2 0 0 0 12 .8Z"/></svg></a>
+    </div>
   </footer>
-  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
 </body>
 </html>
