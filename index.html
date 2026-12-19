@@ -3,245 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090a16">
-<meta name="description" content="Fluxi — digitális projektek, játékok, AI-kísérletek és kreatív fejlesztések. Fedezd fel, min dolgozunk.">
+<meta name="theme-color" content="#090713">
+<meta name="description" content="Fluxi — digitális projektek, játékok, AI-fejlesztések és kreatív kísérletek. Ötletekből élmények.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fluxi — Ideas into reality">
-<meta property="og:description" content="Digitális projektek. Játékok. AI. Kísérletek.">
+<meta property="og:description" content="Digitális projektek, játékok és AI-fejlesztések.">
 <meta property="og:url" content="https://fluxi.hu/">
 <title>Fluxi — Ideas into reality</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='white' d='M7 52 20 10h39l-6 13H29l-3 8h21l-5 12H21l-3 9H7Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#080914;--panel:#111326;--panel2:#191b35;--ink:#f7f5ff;--muted:#aaa9c3;--line:#ffffff20;--accent:#b9a7ff;--sans:'Manrope',system-ui,sans-serif;--mono:'DM Mono',monospace}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:radial-gradient(ellipse at 12% 8%,#4059b52b 0,transparent 34%),radial-gradient(ellipse at 88% 18%,#d05acb26 0,transparent 32%),radial-gradient(ellipse at 55% 72%,#6552d31b 0,transparent 38%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh}body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(125deg,#9bb4ff08,#e7a4ff06 48%,#8d8bff08)}a{color:inherit;text-decoration:none}button,input{font:inherit}button,a,input{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.wrap{width:min(1220px,calc(100% - 64px));margin-inline:auto}
-.site-header{height:82px;display:flex;align-items:center;justify-content:space-between;border:1px solid #ffffff16;border-top:0;border-radius:0 0 18px 18px;position:relative;z-index:5;background:#17182a8c;backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);box-shadow:0 12px 40px #00000020;padding-inline:24px}.brand{display:inline-flex;align-items:center;gap:11px;font-size:23px;font-weight:800;letter-spacing:-1.5px}.brand-mark{width:34px;height:34px;display:block;filter:drop-shadow(0 0 12px #d9ff7030)}.brand-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;margin-left:-7px;margin-top:-22px;box-shadow:0 0 12px var(--accent)}
-.nav{display:flex;align-items:center;gap:30px;color:#a6a6a0;font-size:12px}.nav a{transition:color .2s}.nav a:hover{color:white}.header-actions{display:flex;align-items:center;gap:12px}.availability{display:flex;align-items:center;gap:8px;color:#a4a49d;font:10px var(--mono);letter-spacing:.04em}.availability:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px #d9ff70a0}.contact{padding:11px 16px;border:1px solid #ffffff2b;border-radius:999px;background:#ffffff08;backdrop-filter:blur(12px);font-size:11px;font-weight:700;transition:.2s}.contact:hover{background:#ffffffdf;color:#171529;border-color:#ffffffdf}
-.hero{min-height:650px;position:relative;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#b8baff0a 1px,transparent 1px),linear-gradient(90deg,#b8baff0a 1px,transparent 1px);background-size:68px 68px;mask-image:linear-gradient(90deg,transparent,#000 20%,#000 85%,transparent);pointer-events:none}.hero:after{content:"";position:absolute;width:570px;height:570px;right:-80px;top:50%;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,#9c8bff38 0,#e68be51a 36%,transparent 68%);filter:blur(8px);pointer-events:none}.hero-inner{position:relative;z-index:1;width:100%;padding:100px 0 92px}.eyebrow{display:flex;align-items:center;gap:12px;color:#a7a7a0;font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase}.eyebrow:before{content:"";width:24px;height:1px;background:linear-gradient(90deg,#8fc5ff,#e6a4ff)}.hero h1{max-width:900px;margin:27px 0 0;font-size:clamp(58px,9vw,112px);line-height:.91;letter-spacing:-.095em;font-weight:800}.hero h1 span{display:block;background:linear-gradient(100deg,#9ac8ff 0%,#c4a4ff 48%,#f0a6df 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 35px #a88bff28)}.hero-copy{max-width:510px;margin:27px 0 0;color:#a3a39d;font-size:15px;line-height:1.85}.hero-bottom{display:flex;align-items:center;gap:25px;margin-top:38px;flex-wrap:wrap}.primary-link{display:inline-flex;align-items:center;gap:22px;padding:15px 18px;background:linear-gradient(110deg,#a8c8ff,#c5a5ff 55%,#efa9df);color:#111225;border:1px solid #ffffff70;border-radius:10px;font-size:12px;font-weight:800;box-shadow:0 8px 30px #a78dff30,inset 0 1px #ffffffa6;transition:transform .2s,box-shadow .2s}.primary-link:hover{transform:translateY(-3px);box-shadow:0 10px 30px #d9ff7025}.primary-link span{font-size:17px}.secondary-link{color:#aaa;font-size:12px}.secondary-link:hover{color:white}.hero-index{position:absolute;right:4px;bottom:40px;color:#5f5f59;font:10px var(--mono);letter-spacing:.12em}.hero-index strong{color:var(--accent);font-weight:400}
-.intro-strip{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--line)}.intro-item{padding:25px 24px;border-right:1px solid var(--line)}.intro-item:first-child{padding-left:0}.intro-item:last-child{border:0}.intro-item b{display:block;font-size:13px;letter-spacing:-.03em}.intro-item span{display:block;margin-top:5px;color:#777;font-size:11px}
-.projects{padding:100px 0 95px}.section-top{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px}.section-label{color:var(--accent);font:10px var(--mono);letter-spacing:.15em;text-transform:uppercase}.section-top h2{margin:12px 0 0;font-size:clamp(38px,5vw,62px);line-height:.98;letter-spacing:-.08em}.section-description{max-width:360px;margin:0;color:#92928c;font-size:12px;line-height:1.8}
-.project-tools{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{padding:9px 13px;background:#ffffff08;border:1px solid #ffffff1c;border-radius:999px;color:#b1b0c7;font-size:10px;cursor:pointer;backdrop-filter:blur(12px);transition:.2s}.filter:hover,.filter[aria-pressed=true]{background:linear-gradient(110deg,#a8c8ff,#d2a7f5);border-color:#ffffff75;color:#111225;box-shadow:0 5px 18px #a88bff22}.search{width:min(260px,100%);height:40px;display:flex;align-items:center;gap:9px;padding:0 13px;border:1px solid #ffffff24;border-radius:999px;background:#ffffff0b;backdrop-filter:blur(16px);box-shadow:inset 0 1px #ffffff0a}.search svg{width:15px;height:15px;color:#777;flex:none}.search input{width:100%;min-width:0;background:transparent;border:0;outline:0;color:white;font-size:11px}.search input::placeholder{color:#686862}
-.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.project-card{min-height:195px;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:20px;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(145deg,#ffffff12,#ffffff05 55%,#a7a4ff08);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);box-shadow:inset 0 1px #ffffff16,0 12px 35px #00000018;overflow:hidden;transition:border-color .25s,transform .25s,background .25s,box-shadow .25s}.project-card:before{content:"";position:absolute;width:140px;height:140px;right:-75px;top:-75px;border:1px solid #ffffff0b;border-radius:50%;box-shadow:0 0 0 18px #ffffff04,0 0 0 36px #ffffff03;transition:transform .35s}.project-card:hover{border-color:#c1b4ff70;transform:translateY(-5px);background:linear-gradient(145deg,#ffffff1b,#9c8bff12);box-shadow:inset 0 1px #ffffff25,0 18px 45px #7f6bd32a}.project-card:hover:before{transform:scale(1.25)}.card-meta{position:relative;display:flex;align-items:center;justify-content:space-between}.card-icon{width:39px;height:39px;display:grid;place-items:center;border:1px solid #c6baff38;border-radius:11px;color:#c5b5ff;font:17px var(--mono);background:linear-gradient(145deg,#b4a2ff20,#8cc8ff0b);box-shadow:inset 0 1px #ffffff1c}.card-arrow{color:#6e6e67;font-size:18px;transition:.2s}.project-card:hover .card-arrow{color:var(--accent);transform:translate(3px,-3px)}.card-category{color:#777;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}.project-card h3{position:relative;margin:10px 0 0;font-size:16px;letter-spacing:-.05em}.project-card p{position:relative;margin:6px 0 0;color:#85857e;font-size:10px;line-height:1.65}.project-card[hidden]{display:none}.empty{display:none;padding:34px;border:1px dashed #393933;border-radius:12px;color:#999;text-align:center;font-size:12px}.empty.show{display:block}
-.feature{padding:34px;border:1px solid #ffffff24;border-radius:20px;background:linear-gradient(115deg,#8e9cff1c,#bd8ce91a 60%,#e99bcf10);backdrop-filter:blur(22px);box-shadow:inset 0 1px #ffffff1a,0 20px 60px #00000022;display:grid;grid-template-columns:1fr auto;align-items:center;gap:25px;margin-bottom:100px;position:relative;overflow:hidden}.feature:after{content:"";position:absolute;width:280px;height:280px;right:120px;top:-210px;border-radius:50%;background:#d9ff7010;filter:blur(30px)}.feature-copy{position:relative;z-index:1}.feature-label{color:var(--accent);font:9px var(--mono);letter-spacing:.14em}.feature h2{margin:11px 0 0;font-size:clamp(23px,3vw,34px);letter-spacing:-.07em}.feature p{margin:8px 0 0;color:#999;font-size:11px;line-height:1.7}.feature a{position:relative;z-index:1;padding:13px 17px;border:1px solid #ffffff45;border-radius:999px;background:#ffffff0b;backdrop-filter:blur(12px);font-size:11px;font-weight:700;white-space:nowrap;transition:.2s}.feature a:hover{background:linear-gradient(110deg,#a8c8ff,#d9a8ed);border-color:#ffffff70;color:#111225}
-.site-footer{border-top:1px solid var(--line);padding:28px 0 34px;display:flex;align-items:center;gap:14px;color:#777;font-size:10px}.footer-brand{display:flex;align-items:center;gap:8px;color:#eee;font-size:15px;font-weight:800;letter-spacing:-1px}.footer-brand svg{width:23px;height:23px}.footer-sep{width:1px;height:18px;background:#333}.footer-spacer{flex:1}.footer-note{font:9px var(--mono);letter-spacing:.12em}
-.reveal{animation:rise .75s both}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:850px){.wrap{width:calc(100% - 42px)}.nav{gap:17px}.hero{min-height:600px}.hero:after{right:-220px}.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.projects{padding:78px 0}.feature{margin-bottom:78px}}
-@media(max-width:600px){.wrap{width:calc(100% - 34px)}.site-header{padding-inline:14px}.site-header{height:70px}.brand{font-size:21px}.brand-mark{width:30px;height:30px}.nav{display:none}.availability{display:none}.contact{padding:10px 13px;font-size:10px}.hero{min-height:610px}.hero-inner{padding:80px 0 95px}.hero:before{background-size:44px 44px}.hero:after{width:390px;height:390px;right:-220px;top:40%}.hero h1{font-size:clamp(55px,14vw,76px)}.hero-copy{font-size:13px;max-width:390px}.hero-bottom{margin-top:30px;gap:18px}.primary-link{padding:14px 15px}.hero-index{bottom:22px}.intro-strip{grid-template-columns:1fr;gap:0}.intro-item,.intro-item:first-child{padding:16px 0;border-right:0;border-bottom:1px solid var(--line)}.intro-item:last-child{border-bottom:0}.intro-item span{font-size:10px}.projects{padding:70px 0}.section-top{display:block;margin-bottom:24px}.section-description{margin-top:13px}.project-tools{align-items:stretch}.filters{gap:6px}.filter{padding:8px 10px}.search{width:100%}.project-grid{grid-template-columns:1fr 1fr;gap:8px}.project-card{min-height:166px;padding:13px}.card-icon{width:34px;height:34px;font-size:15px}.project-card h3{font-size:13px}.project-card p{font-size:9px}.card-category{font-size:8px}.feature{grid-template-columns:1fr;padding:23px;margin-bottom:60px}.feature a{text-align:center}.site-footer{flex-wrap:wrap;padding:22px 0}.footer-note{display:none}}
-@media(max-width:360px){.project-grid{grid-template-columns:1fr}.project-card{min-height:145px}.hero h1{font-size:52px}.secondary-link{font-size:11px}}
+:root{color-scheme:dark;--bg:#090713;--surface:rgba(25,19,43,.62);--line:rgba(224,202,255,.16);--text:#fbf8ff;--muted:#aaa2bd;--purple:#b99aff;--pink:#f0a3dc;--blue:#8ebeff;--font:'Manrope',system-ui,sans-serif;--mono:'DM Mono',monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse 52rem 42rem at 82% 10%,rgba(145,82,255,.24),transparent 70%),radial-gradient(ellipse 48rem 42rem at 5% 38%,rgba(75,115,255,.16),transparent 70%),radial-gradient(ellipse 48rem 38rem at 78% 88%,rgba(230,94,198,.17),transparent 72%),linear-gradient(180deg,#100a20 0%,#090713 58%,#10091c 100%);background-attachment:fixed}body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;background-image:radial-gradient(rgba(255,255,255,.5) .65px,transparent .65px);background-size:27px 27px;mask-image:linear-gradient(180deg,#000,transparent 72%)}
+a{color:inherit;text-decoration:none}button,input{font:inherit}button,a,input{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #d5b6ff;outline-offset:4px}.wrap{width:min(1160px,calc(100% - 64px));margin-inline:auto}
+.header{position:sticky;top:12px;z-index:20;width:min(1160px,calc(100% - 40px));height:72px;margin:12px auto 0;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(231,213,255,.17);border-radius:20px;background:rgba(19,15,34,.7);backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:0 15px 50px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.08)}
+.brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800;letter-spacing:-1.5px}.brand-mark{width:34px;height:34px;filter:drop-shadow(0 0 13px rgba(193,145,255,.45))}.brand-mark path{fill:#f4eaff}.brand-dot{width:6px;height:6px;border-radius:50%;margin:-18px 0 0 -7px;background:#efa9e4;box-shadow:0 0 12px #efa9e4}
+.nav{display:flex;gap:30px;align-items:center;color:#b8b0c9;font-size:12px}.nav a{transition:color .2s}.nav a:hover{color:white}.header-right{display:flex;align-items:center;gap:14px}.status{display:flex;align-items:center;gap:8px;color:#b9b1c9;font:9px var(--mono);letter-spacing:.1em}.status:before{content:"";width:6px;height:6px;border-radius:50%;background:#c9a2ff;box-shadow:0 0 12px #c9a2ff}.contact{padding:11px 16px;border:1px solid rgba(232,214,255,.23);border-radius:999px;background:rgba(255,255,255,.055);font-size:11px;font-weight:700;transition:.2s}.contact:hover{background:#f6eaff;color:#1b1028}
+.hero{position:relative;min-height:710px;display:flex;align-items:center;overflow:hidden}.hero-glow{position:absolute;width:670px;height:670px;right:-5%;top:48%;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle at 42% 42%,rgba(190,130,255,.29),rgba(115,100,255,.2) 32%,rgba(236,130,218,.13) 51%,transparent 72%);filter:blur(2px);border:1px solid rgba(222,194,255,.09);box-shadow:inset 0 0 100px rgba(193,149,255,.1),0 0 100px rgba(157,97,255,.1);pointer-events:none}.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,184,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(201,184,255,.045) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse at 65% 48%,#000,transparent 70%);pointer-events:none}.hero-content{position:relative;z-index:1;padding:100px 0 108px;max-width:780px}.eyebrow{display:flex;align-items:center;gap:12px;color:#c2b5d7;font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase}.eyebrow:before{content:"";width:27px;height:1px;background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink))}.hero h1{margin:27px 0 0;font-size:clamp(62px,9vw,112px);line-height:.93;letter-spacing:-.095em;font-weight:800}.hero h1 span{display:block;color:transparent;background:linear-gradient(100deg,#a9ceff 0%,#c2a2ff 44%,#efa6df 84%,#ffc3e6 100%);background-clip:text;-webkit-background-clip:text;filter:drop-shadow(0 12px 40px rgba(182,132,255,.25))}.hero-copy{max-width:500px;margin:28px 0 0;color:#b7afc8;font-size:15px;line-height:1.9}.hero-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:38px}.primary{display:inline-flex;align-items:center;gap:24px;padding:15px 19px;border:1px solid rgba(255,255,255,.55);border-radius:13px;color:#1b1229;background:linear-gradient(115deg,#b9d5ff,#c8a9ff 52%,#f0b0df);font-size:12px;font-weight:800;box-shadow:0 12px 38px rgba(170,120,255,.26),inset 0 1px rgba(255,255,255,.85);transition:transform .2s,box-shadow .2s}.primary:hover{transform:translateY(-3px);box-shadow:0 18px 46px rgba(170,120,255,.36)}.primary span{font-size:17px}.secondary{font-size:12px;color:#c5bdd4}.secondary:hover{color:#fff}.hero-note{position:absolute;right:0;bottom:40px;color:#77708b;font:9px var(--mono);letter-spacing:.13em}.hero-note b{color:#d2aaff;font-weight:400}
+.glass-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.strip-item{padding:22px 23px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.025));backdrop-filter:blur(18px);box-shadow:inset 0 1px rgba(255,255,255,.07)}.strip-item strong{display:block;font-size:12px}.strip-item span{display:block;margin-top:6px;color:#9e95b2;font-size:10px;line-height:1.6}
+.projects{padding:110px 0 90px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:32px}.kicker{color:#d0aaff;font:10px var(--mono);letter-spacing:.15em;text-transform:uppercase}.section-head h2{margin:12px 0 0;font-size:clamp(39px,5.5vw,65px);line-height:.98;letter-spacing:-.08em}.section-head p{max-width:350px;margin:0;color:#a79eb8;font-size:12px;line-height:1.85}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{padding:9px 14px;border:1px solid rgba(225,204,255,.17);border-radius:999px;background:rgba(255,255,255,.045);color:#c2b8d1;font-size:10px;cursor:pointer;transition:.2s}.filter:hover,.filter[aria-pressed=true]{color:#1b1229;border-color:rgba(255,255,255,.65);background:linear-gradient(110deg,#b7d2ff,#c8a8ff 55%,#edaddd);box-shadow:0 6px 20px rgba(168,119,255,.2)}.search{width:min(255px,100%);height:40px;display:flex;align-items:center;gap:9px;padding:0 13px;border:1px solid rgba(225,204,255,.18);border-radius:999px;background:rgba(255,255,255,.05);backdrop-filter:blur(14px)}.search svg{width:15px;height:15px;color:#a99dbb;flex:none}.search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#fff;font-size:11px}.search input::placeholder{color:#8f849f}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.project{position:relative;min-height:194px;display:flex;flex-direction:column;justify-content:space-between;padding:20px;border:1px solid rgba(218,194,255,.18);border-radius:18px;overflow:hidden;background:linear-gradient(145deg,rgba(174,123,255,.13),rgba(255,255,255,.035) 58%,rgba(235,143,221,.06));backdrop-filter:blur(20px) saturate(150%);box-shadow:inset 0 1px rgba(255,255,255,.1),0 15px 42px rgba(0,0,0,.13);transition:transform .25s,border-color .25s,background .25s,box-shadow .25s}.project:before{content:"";position:absolute;width:130px;height:130px;right:-72px;top:-72px;border:1px solid rgba(222,191,255,.16);border-radius:50%;box-shadow:0 0 0 17px rgba(190,140,255,.045),0 0 0 34px rgba(190,140,255,.025);transition:transform .3s}.project:hover{transform:translateY(-5px);border-color:rgba(220,179,255,.55);background:linear-gradient(145deg,rgba(177,125,255,.21),rgba(255,255,255,.055) 58%,rgba(235,143,221,.1));box-shadow:inset 0 1px rgba(255,255,255,.16),0 22px 48px rgba(95,48,150,.2)}.project:hover:before{transform:scale(1.2)}.project[hidden]{display:none}.project-top{position:relative;display:flex;align-items:center;justify-content:space-between}.project-icon{width:39px;height:39px;display:grid;place-items:center;border:1px solid rgba(218,186,255,.3);border-radius:12px;background:linear-gradient(145deg,rgba(182,132,255,.22),rgba(145,188,255,.08));color:#e0c7ff;font-size:18px}.category{color:#b4a8c7;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}.arrow{color:#a99cbb;font-size:17px;transition:.2s}.project:hover .arrow{color:#f0c4ff;transform:translate(3px,-3px)}.project h3{position:relative;margin:10px 0 0;font-size:15px;letter-spacing:-.04em}.project p{position:relative;margin:6px 0 0;color:#aaa1b8;font-size:10px;line-height:1.65}.empty{display:none;padding:30px;border:1px dashed rgba(225,204,255,.2);border-radius:15px;color:#aaa1b8;text-align:center;font-size:12px}.empty.show{display:block}
+.feature{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:25px;margin:0 auto 100px;padding:34px;border:1px solid rgba(222,195,255,.2);border-radius:22px;overflow:hidden;background:linear-gradient(115deg,rgba(127,119,255,.17),rgba(181,122,255,.14) 55%,rgba(235,143,215,.12));backdrop-filter:blur(22px);box-shadow:inset 0 1px rgba(255,255,255,.12),0 22px 60px rgba(0,0,0,.15)}.feature:after{content:"";position:absolute;width:280px;height:280px;right:130px;top:-210px;border-radius:50%;background:rgba(200,148,255,.2);filter:blur(35px)}.feature-copy{position:relative;z-index:1}.feature h2{margin:10px 0 0;font-size:clamp(24px,3vw,34px);letter-spacing:-.07em}.feature p{margin:8px 0 0;color:#b1a7c0;font-size:11px;line-height:1.7}.feature a{position:relative;z-index:1;padding:13px 17px;border:1px solid rgba(230,211,255,.28);border-radius:999px;background:rgba(255,255,255,.06);font-size:11px;font-weight:700;white-space:nowrap;transition:.2s}.feature a:hover{background:linear-gradient(110deg,#b9d5ff,#c8a9ff,#f0b0df);color:#1b1229}
+.footer{display:flex;align-items:center;gap:13px;padding:25px 0 34px;border-top:1px solid rgba(224,202,255,.13);color:#8d849e;font-size:10px}.footer-brand{display:flex;align-items:center;gap:8px;color:#f5edff;font-size:15px;font-weight:800;letter-spacing:-1px}.footer-brand svg{width:23px;height:23px}.sep{width:1px;height:17px;background:rgba(224,202,255,.2)}.spacer{flex:1}.footer-note{font:9px var(--mono);letter-spacing:.12em}
+@media(max-width:850px){.wrap{width:calc(100% - 42px)}.header{width:calc(100% - 34px)}.nav{gap:17px}.hero{min-height:650px}.hero-glow{right:-220px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.projects{padding:85px 0 75px}}
+@media(max-width:600px){.wrap{width:calc(100% - 34px)}.header{top:8px;width:calc(100% - 22px);height:62px;margin-top:8px;padding:0 13px;border-radius:16px}.brand{font-size:21px}.brand-mark{width:30px;height:30px}.nav,.status{display:none}.contact{padding:10px 13px;font-size:10px}.hero{min-height:625px}.hero-content{padding:85px 0 105px}.hero-grid{background-size:45px 45px}.hero-glow{width:440px;height:440px;right:-245px;top:40%}.hero h1{font-size:clamp(56px,14vw,76px)}.hero-copy{max-width:360px;font-size:13px;line-height:1.85}.hero-actions{gap:17px;margin-top:30px}.primary{padding:14px 15px;gap:16px}.secondary{font-size:11px}.hero-note{bottom:22px;font-size:8px}.glass-strip{grid-template-columns:1fr;gap:8px}.strip-item{padding:16px 17px;border-radius:13px}.strip-item span{font-size:10px}.projects{padding:76px 0 64px}.section-head{display:block;margin-bottom:24px}.section-head p{margin-top:13px}.toolbar{align-items:stretch}.filters{gap:6px}.filter{padding:8px 10px}.search{width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.project{min-height:168px;padding:14px;border-radius:14px}.project-icon{width:34px;height:34px;font-size:15px}.category{font-size:7px;letter-spacing:.06em}.project h3{font-size:13px}.project p{font-size:9px}.feature{grid-template-columns:1fr;padding:23px;margin-bottom:65px;border-radius:17px}.feature a{text-align:center}.footer{flex-wrap:wrap;padding:22px 0}.footer-note{display:none}}
+@media(max-width:360px){.grid{grid-template-columns:1fr}.project{min-height:145px}.hero h1{font-size:53px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-
-/* Refined Fluxi glass visual system */
-:root{--bg:#090a16;--ink:#f7f6ff;--muted:#aaa9c4;--line:rgba(210,211,255,.13);--accent:#b9b4ff}
-body{background-color:#090a16;background-image:radial-gradient(ellipse 52rem 36rem at 82% 13%,rgba(121,132,255,.18),transparent 70%),radial-gradient(ellipse 43rem 32rem at 12% 35%,rgba(110,157,255,.12),transparent 70%),radial-gradient(ellipse 44rem 32rem at 72% 78%,rgba(220,137,218,.12),transparent 72%),linear-gradient(180deg,#0b0c1b 0%,#090a16 55%,#0b0a18 100%);background-attachment:fixed}
-body:before{z-index:0;background:linear-gradient(120deg,rgba(170,190,255,.025),rgba(226,168,255,.025));mix-blend-mode:screen}
-.site-header{width:min(1220px,calc(100% - 64px));margin-inline:auto;margin-top:14px;height:68px;padding:0 20px;border:1px solid rgba(220,222,255,.14);border-radius:16px;background:rgba(22,24,46,.58);box-shadow:0 12px 40px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.07);backdrop-filter:blur(28px) saturate(160%);-webkit-backdrop-filter:blur(28px) saturate(160%)}
-.brand-mark{filter:drop-shadow(0 0 12px rgba(164,176,255,.22))}.brand-mark path:last-child{fill:#bbaeff}.brand-dot{background:#d5a6ed;box-shadow:0 0 12px #d5a6ed}
-.nav{color:#aaaac4}.nav a:hover{color:#fff}.availability{color:#aaaac4}.availability:before{background:#b9b4ff;box-shadow:0 0 12px #b9b4ff}
-.contact{background:rgba(255,255,255,.045);border-color:rgba(220,222,255,.2);color:#e8e7f6}.contact:hover{background:rgba(255,255,255,.9)}
-.hero{min-height:690px;border-bottom-color:rgba(220,222,255,.1)}
-.hero:before{background-image:linear-gradient(rgba(185,190,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(185,190,255,.045) 1px,transparent 1px);background-size:76px 76px;mask-image:radial-gradient(ellipse at 60% 48%,#000 0%,transparent 78%)}
-.hero:after{width:650px;height:650px;right:-30px;top:48%;background:radial-gradient(circle at 38% 35%,rgba(179,197,255,.2),rgba(169,137,255,.13) 27%,rgba(225,151,220,.1) 43%,transparent 69%);filter:blur(2px);border:1px solid rgba(215,214,255,.06);box-shadow:inset 0 0 100px rgba(192,180,255,.07),0 0 100px rgba(149,136,255,.06)}
-.hero-inner{padding-top:112px;padding-bottom:112px}
-.eyebrow{color:#b9b8d0;letter-spacing:.18em}.eyebrow:before{width:30px;height:1px;background:linear-gradient(90deg,#91c8ff,#c2a8ff,#eda8df)}
-.hero h1{font-size:clamp(60px,8.6vw,108px);letter-spacing:-.09em;line-height:.94}
-.hero h1 span{background:linear-gradient(105deg,#a8d1ff 0%,#b9b2ff 44%,#e9a9df 83%,#f2b9d8 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 12px 42px rgba(174,151,255,.2))}
-.hero-copy{color:#b1b0c7;line-height:1.9;font-size:14px;max-width:490px}
-.primary-link{border-radius:12px;background:linear-gradient(115deg,#b9d7ff 0%,#c9b8ff 55%,#f0b8e4 100%);box-shadow:0 12px 34px rgba(160,146,255,.2),inset 0 1px rgba(255,255,255,.8);color:#17162a}
-.primary-link:hover{box-shadow:0 16px 42px rgba(174,151,255,.28),inset 0 1px rgba(255,255,255,.8)}
-.secondary-link{color:#c1bfd5}.hero-index{color:#777791}.hero-index strong{color:#c5b7ff}
-.intro-strip{border-bottom-color:rgba(220,222,255,.12)}
-.intro-item{border-color:rgba(220,222,255,.12);padding-top:28px;padding-bottom:28px}
-.intro-item b{color:#e8e7f5;font-size:12px}.intro-item span{color:#9998b3}
-.projects{padding-top:112px;padding-bottom:100px}
-.section-label,.feature-label{color:#c4b8ff}.section-top h2{color:#f5f3ff}.section-description{color:#a5a4bd}
-.filter{background:rgba(255,255,255,.045);border-color:rgba(220,222,255,.14);color:#b8b7ce;padding:10px 15px}
-.filter:hover,.filter[aria-pressed=true]{background:linear-gradient(115deg,rgba(155,194,255,.95),rgba(203,176,255,.95));border-color:rgba(255,255,255,.6);color:#17162b;box-shadow:0 6px 22px rgba(158,147,255,.18)}
-.search{background:rgba(255,255,255,.045);border-color:rgba(220,222,255,.16);height:42px}
-.search svg{color:#aaa8c5}.search input{color:#f7f5ff}.search input::placeholder{color:#8988a5}
-.project-grid{gap:14px}
-.project-card{min-height:205px;padding:22px;border-radius:17px;border-color:rgba(220,222,255,.16);background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025) 60%,rgba(158,146,255,.045));box-shadow:inset 0 1px rgba(255,255,255,.1),0 16px 44px rgba(0,0,0,.12)}
-.project-card:before{border-color:rgba(207,201,255,.13);box-shadow:0 0 0 18px rgba(207,201,255,.035),0 0 0 36px rgba(207,201,255,.02)}
-.project-card:hover{border-color:rgba(190,177,255,.5);background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(164,151,255,.07));box-shadow:inset 0 1px rgba(255,255,255,.16),0 22px 50px rgba(89,77,160,.17)}
-.card-icon{border-color:rgba(192,181,255,.22);color:#d1c4ff;background:linear-gradient(145deg,rgba(177,168,255,.16),rgba(143,196,255,.08));box-shadow:inset 0 1px rgba(255,255,255,.13)}
-.card-category{color:#a7a5c1}.card-arrow{color:#aaa8c5}.project-card:hover .card-arrow{color:#e2c7ff}
-.project-card h3{color:#f2f0ff;font-size:16px}.project-card p{color:#aaa9c1}
-.empty{border-color:rgba(220,222,255,.2);color:#aaa9c1;background:rgba(255,255,255,.025)}
-.feature{border-color:rgba(220,222,255,.18);border-radius:22px;background:linear-gradient(115deg,rgba(127,153,255,.13),rgba(178,143,255,.1) 55%,rgba(231,155,218,.09));box-shadow:inset 0 1px rgba(255,255,255,.12),0 22px 65px rgba(0,0,0,.16);padding:38px}
-.feature:after{background:rgba(184,170,255,.12)}
-.feature h2{color:#f4f1ff}.feature p{color:#aaa9c1}.feature a{border-color:rgba(226,220,255,.23);background:rgba(255,255,255,.055);color:#eeecff}
-.feature a:hover{background:linear-gradient(115deg,#b9d7ff,#c9b8ff 55%,#f0b8e4);color:#17162a}
-.site-footer{border-color:rgba(220,222,255,.12);color:#8887a2}.footer-brand{color:#eeedfb}.footer-sep{background:rgba(220,222,255,.2)}
-@media(max-width:850px){.site-header{width:calc(100% - 42px)}.hero{min-height:630px}.hero:after{right:-220px}}
-@media(max-width:600px){.site-header{width:calc(100% - 28px);margin-top:10px;height:62px;padding-inline:14px;border-radius:14px}.hero{min-height:620px}.hero-inner{padding:90px 0 100px}.hero:after{width:440px;height:440px;right:-245px;top:38%}.hero h1{font-size:clamp(56px,13.8vw,74px)}.hero-copy{font-size:13px;max-width:360px}.intro-item,.intro-item:first-child{padding:17px 0}.projects{padding-top:78px;padding-bottom:76px}.project-grid{gap:9px}.project-card{min-height:174px;padding:15px;border-radius:14px}.card-category{font-size:7px;letter-spacing:.08em}.project-card h3{font-size:13px}.project-card p{font-size:9px}.feature{padding:25px;border-radius:17px}}
-@media(max-width:360px){.site-header{width:calc(100% - 22px)}.project-card{padding:12px}.project-card h3{font-size:12px}}
-@media(prefers-reduced-transparency:reduce){.site-header,.project-card,.search,.feature{backdrop-filter:none;-webkit-backdrop-filter:none;background-color:#17182a}}
-
-
-/* Stronger, unmistakably lilac/purple color pass */
-:root{
- --bg:#0b0718;
- --panel:#17102a;
- --panel2:#21163a;
- --ink:#faf7ff;
- --muted:#c0afd9;
- --line:rgba(210,174,255,.2);
- --accent:#d1a5ff;
-}
-body{
- background-color:#0b0718;
- background-image:
-  radial-gradient(ellipse 58rem 42rem at 78% 12%,rgba(153,82,255,.34),transparent 68%),
-  radial-gradient(ellipse 48rem 38rem at 8% 38%,rgba(112,91,255,.25),transparent 70%),
-  radial-gradient(ellipse 46rem 38rem at 74% 82%,rgba(229,105,218,.2),transparent 70%),
-  linear-gradient(180deg,#100a22 0%,#0b0718 55%,#10091d 100%);
- background-attachment:fixed;
-}
-body:before{
- z-index:0;
- background:radial-gradient(ellipse at 50% 20%,rgba(189,132,255,.08),transparent 65%);
- pointer-events:none;
-}
-.site-header{
- background:rgba(35,21,58,.72);
- border-color:rgba(211,174,255,.25);
- box-shadow:0 12px 45px rgba(94,45,155,.22),inset 0 1px rgba(255,255,255,.1);
-}
-.brand-mark{filter:drop-shadow(0 0 14px rgba(195,135,255,.55))}
-.brand-mark path:first-child{fill:#e9d8ff}
-.brand-mark path:last-child{fill:#d7a7ff}
-.brand-dot{background:#eea8ed;box-shadow:0 0 14px #eea8ed}
-.availability:before{background:#c99aff;box-shadow:0 0 13px #c99aff}
-.hero:after{
- background:radial-gradient(circle at 42% 38%,rgba(183,112,255,.38),rgba(145,91,255,.25) 30%,rgba(231,126,220,.2) 48%,transparent 72%);
- border-color:rgba(213,174,255,.15);
- box-shadow:inset 0 0 120px rgba(192,139,255,.16),0 0 110px rgba(150,87,255,.18);
-}
-.eyebrow:before{background:linear-gradient(90deg,#a78bfa,#d8a5ff,#f0a2dd)}
-.hero h1 span{
- background:linear-gradient(100deg,#c4a7ff 0%,#d7a6ff 42%,#f0a5dc 78%,#ffc1e8 100%);
- -webkit-background-clip:text;background-clip:text;color:transparent;
- filter:drop-shadow(0 12px 42px rgba(191,127,255,.32));
-}
-.primary-link{
- background:linear-gradient(115deg,#c7a6ff 0%,#dfa8f1 56%,#f3b4df 100%);
- box-shadow:0 12px 36px rgba(177,111,255,.3),inset 0 1px rgba(255,255,255,.85);
-}
-.section-label,.feature-label{color:#d2a7ff}
-.filter[aria-pressed=true],.filter:hover{
- background:linear-gradient(115deg,#b99aff,#d8a5ff 58%,#efa9df);
- box-shadow:0 7px 24px rgba(166,103,255,.28);
-}
-.search{border-color:rgba(211,174,255,.24);background:rgba(155,104,210,.09)}
-.project-card{
- border-color:rgba(207,170,255,.22);
- background:linear-gradient(145deg,rgba(174,123,255,.16),rgba(255,255,255,.045) 58%,rgba(232,133,220,.075));
- box-shadow:inset 0 1px rgba(255,255,255,.13),0 16px 44px rgba(39,15,68,.22);
-}
-.project-card:before{border-color:rgba(218,178,255,.2);box-shadow:0 0 0 18px rgba(192,139,255,.07),0 0 0 36px rgba(192,139,255,.04)}
-.project-card:hover{
- border-color:rgba(222,177,255,.65);
- background:linear-gradient(145deg,rgba(174,123,255,.24),rgba(197,139,255,.12) 58%,rgba(238,143,224,.13));
- box-shadow:inset 0 1px rgba(255,255,255,.2),0 22px 54px rgba(112,55,172,.25);
-}
-.card-icon{color:#e0c3ff;border-color:rgba(213,174,255,.35);background:linear-gradient(145deg,rgba(175,125,255,.28),rgba(224,147,231,.12))}
-.card-category{color:#c3b0dd}
-.feature{
- border-color:rgba(213,174,255,.28);
- background:linear-gradient(115deg,rgba(145,91,255,.22),rgba(187,116,255,.17) 55%,rgba(231,126,220,.15));
- box-shadow:inset 0 1px rgba(255,255,255,.15),0 22px 65px rgba(77,31,122,.24);
-}
-.feature:after{background:rgba(198,132,255,.24)}
-@media(max-width:600px){
- .hero:after{background:radial-gradient(circle,rgba(183,112,255,.38),rgba(145,91,255,.24) 42%,rgba(231,126,220,.17) 60%,transparent 76%)}
-}
-
 </style>
 </head>
 <body>
-<header class="site-header wrap">
-<a class="brand" href="/" aria-label="Fluxi főoldal">
-<svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" shape-rendering="crispEdges"><path d="M7 52 20 10h39l-6 13H29l-3 8h21l-5 12H21l-3 9H7Z" fill="#f4f4f0"/><path d="M11 49h8v4h-8z" fill="#d9ff70"/></svg><span>Fluxi</span><i class="brand-dot"></i>
-</a>
+<header class="header">
+<a class="brand" href="/" aria-label="Fluxi főoldal"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M7 52 20 10h39l-6 13H29l-3 8h21l-5 12H21l-3 9H7Z"/></svg><span>Fluxi</span><i class="brand-dot"></i></a>
 <nav class="nav" aria-label="Fő navigáció"><a href="#projektek">Projektek</a><a href="#kuldetes">Rólunk</a><a href="mailto:hello@fluxi.hu">Kapcsolat</a></nav>
-<div class="header-actions"><span class="availability">DIGITÁLIS ALKOTÓMŰHELY</span><a class="contact" href="mailto:hello@fluxi.hu">Kapcsolat ↗</a></div>
+<div class="header-right"><span class="status">DIGITÁLIS ALKOTÓMŰHELY</span><a class="contact" href="mailto:hello@fluxi.hu">Kapcsolat ↗</a></div>
 </header>
 <main>
-<section class="hero">
-<div class="hero-inner wrap">
-<div class="eyebrow reveal">Független digitális műhely · 2026</div>
-<h1 class="reveal">Ötletekből<br><span>élmények.</span></h1>
-<p class="hero-copy reveal">Játékokat építünk, új technológiákat próbálunk ki, és digitális ötleteket formálunk működő projektekké. Üdv a Fluxi világában.</p>
-<div class="hero-bottom reveal"><a class="primary-link" href="#projektek">Fedezd fel a projekteket <span>↘</span></a><a class="secondary-link" href="#kuldetes">Ismerd meg a Fluxit</a></div>
-<div class="hero-index">F / <strong>001</strong> — IDEAS INTO REALITY</div>
-</div>
-</section>
-<section class="intro-strip wrap" id="kuldetes" aria-label="A Fluxi területei">
-<div class="intro-item"><b>Digitális kísérletezés</b><span>Új ötletek, technológiák és megoldások.</span></div>
-<div class="intro-item"><b>Játék és interaktivitás</b><span>Világok, rendszerek és játszható élmények.</span></div>
-<div class="intro-item"><b>AI és fejlesztés</b><span>Eszközök, prototípusok és saját projektek.</span></div>
-</section>
-<section class="projects wrap" id="projektek">
-<div class="section-top"><div><div class="section-label">01 / Projektgyűjtemény</div><h2>Fedezd fel, mit<br>építünk.</h2></div><p class="section-description">Minden projekt egy új kísérlet. Böngéssz a játékok, AI-fejlesztések és kreatív digitális alkotások között.</p></div>
-<div class="project-tools">
-<div class="filters" aria-label="Projektkategóriák">
-<button class="filter" data-filter="all" aria-pressed="true">Összes</button><button class="filter" data-filter="game" aria-pressed="false">Játékok</button><button class="filter" data-filter="ai" aria-pressed="false">AI & Tech</button><button class="filter" data-filter="learn" aria-pressed="false">Tanulás</button><button class="filter" data-filter="other" aria-pressed="false">Kísérletek</button>
-</div>
-<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="searchInput" type="search" placeholder="Projekt keresése..." aria-label="Projekt keresése"></label>
-</div>
-<div class="project-grid" id="projectGrid">
-<a class="project-card" data-category="game" data-search="terra reborn bolygó túlélés játék" href="/terra/"><div class="card-meta"><span class="card-icon">◈</span><span class="card-category">Játék / 2D</span><span class="card-arrow">↗</span></div><div><h3>Terra Reborn</h3><p>Fedezd fel és állítsd helyre a bolygókat.</p></div></a>
-<a class="project-card" data-category="game" data-search="terra apk mobil android" href="/terraapk/"><div class="card-meta"><span class="card-icon">▣</span><span class="card-category">Játék / Mobil</span><span class="card-arrow">↗</span></div><div><h3>Terra APK</h3><p>A Terra Reborn mobilos változata.</p></div></a>
-<a class="project-card" data-category="game" data-search="játék 1 game" href="/jatek1/"><div class="card-meta"><span class="card-icon">▤</span><span class="card-category">Játék</span><span class="card-arrow">↗</span></div><div><h3>Játék 1</h3><p>Nyisd meg a játékot.</p></div></a>
-<a class="project-card" data-category="game" data-search="játék 2 game" href="/jatek2/"><div class="card-meta"><span class="card-icon">▦</span><span class="card-category">Játék</span><span class="card-arrow">↗</span></div><div><h3>Játék 2</h3><p>Nyisd meg a játékot.</p></div></a>
-<a class="project-card" data-category="game" data-search="játék 3 game" href="/jatek3/"><div class="card-meta"><span class="card-icon">▧</span><span class="card-category">Játék</span><span class="card-arrow">↗</span></div><div><h3>Játék 3</h3><p>Nyisd meg a játékot.</p></div></a>
-<a class="project-card" data-category="game" data-search="duck smp minecraft" href="/ducksmp/"><div class="card-meta"><span class="card-icon">◉</span><span class="card-category">Minecraft</span><span class="card-arrow">↗</span></div><div><h3>DuckSMP</h3><p>Minecraft projekt.</p></div></a>
-<a class="project-card" data-category="game" data-search="king smp minecraft" href="/kingsmp/"><div class="card-meta"><span class="card-icon">♜</span><span class="card-category">Minecraft</span><span class="card-arrow">↗</span></div><div><h3>KingSMP</h3><p>Minecraft projekt.</p></div></a>
-<a class="project-card" data-category="game" data-search="crystal client minecraft launcher" href="/crystalclient/"><div class="card-meta"><span class="card-icon">◇</span><span class="card-category">Minecraft / PC</span><span class="card-arrow">↗</span></div><div><h3>Crystal Client</h3><p>Saját Minecraft kliens projekt.</p></div></a>
-<a class="project-card" data-category="ai" data-search="vilmos x vilmosgpt ai asszisztens" href="/welcome/"><div class="card-meta"><span class="card-icon">✳</span><span class="card-category">AI / Asszisztens</span><span class="card-arrow">↗</span></div><div><h3>VILMOS X</h3><p>Ismerd meg a VilmosGPT kutatóasszisztenst.</p></div></a>
-<a class="project-card" data-category="ai" data-search="vilmos gpt 1.0 mesterséges intelligencia" href="https://vilmosgpt.lovable.app/" target="_blank" rel="noopener noreferrer"><div class="card-meta"><span class="card-icon">⌘</span><span class="card-category">AI / Web</span><span class="card-arrow">↗</span></div><div><h3>Vilmos GPT 1.0</h3><p>AI-asszisztens webes kutatással és fájlelemzéssel.</p></div></a>
-<a class="project-card" data-category="ai" data-search="vilmos gpt 0.4 régi verzió" href="/vilmosgpt/"><div class="card-meta"><span class="card-icon">⌗</span><span class="card-category">AI / Archívum</span><span class="card-arrow">↗</span></div><div><h3>Vilmos GPT 0.4</h3><p>Korábbi verzió.</p></div></a>
-<a class="project-card" data-category="ai" data-search="ai programozás fejlesztés" href="/aiprograming"><div class="card-meta"><span class="card-icon">⌁</span><span class="card-category">AI / Fejlesztés</span><span class="card-arrow">↗</span></div><div><h3>AI Programozás</h3><p>AI és fejlesztés.</p></div></a>
-<a class="project-card" data-category="ai" data-search="rövid hasznos kódok fejlesztői" href="/okos"><div class="card-meta"><span class="card-icon">⌘</span><span class="card-category">Fejlesztői eszköz</span><span class="card-arrow">↗</span></div><div><h3>Rövid hasznos kódok</h3><p>Apró fejlesztői segédletek.</p></div></a>
-<a class="project-card" data-category="learn" data-search="számok birodalma matematika" href="/szambirodalom/"><div class="card-meta"><span class="card-icon">∑</span><span class="card-category">Tanulás</span><span class="card-arrow">↗</span></div><div><h3>A Számok Birodalma</h3><p>Játékos számolás és matematika.</p></div></a>
-<a class="project-card" data-category="learn" data-search="út a királynőhöz nat2020 tananyag" href="/utamatekhoz/"><div class="card-meta"><span class="card-icon">♕</span><span class="card-category">Tanulás</span><span class="card-arrow">↗</span></div><div><h3>Út a királynőhöz</h3><p>Feladatok a NAT2020 tananyaghoz.</p></div></a>
-<a class="project-card" data-category="learn" data-search="szárnyalj történelem" href="/szárnyalj"><div class="card-meta"><span class="card-icon">▧</span><span class="card-category">Tanulás</span><span class="card-arrow">↗</span></div><div><h3>Szárnyalj</h3><p>Történelemtanulás.</p></div></a>
-<a class="project-card" data-category="other" data-search="stílus 3d web" href="/stilus/"><div class="card-meta"><span class="card-icon">◩</span><span class="card-category">Kísérlet / 3D</span><span class="card-arrow">↗</span></div><div><h3>Stílus</h3><p>3D és a web találkozása.</p></div></a>
-<a class="project-card" data-category="other" data-search="particle részecske szimuláció" href="/particle/"><div class="card-meta"><span class="card-icon">⁙</span><span class="card-category">Kísérlet / WebGL</span><span class="card-arrow">↗</span></div><div><h3>Particle</h3><p>Interaktív részecskeszimuláció.</p></div></a>
-<a class="project-card" data-category="other" data-search="kocka 3d város szimulátor" href="/kocka/"><div class="card-meta"><span class="card-icon">▣</span><span class="card-category">Kísérlet / 3D</span><span class="card-arrow">↗</span></div><div><h3>Kocka</h3><p>Interaktív 3D-s város- és formaszimulátor.</p></div></a>
-<a class="project-card" data-category="other" data-search="fruits gyümölcs three js" href="/fruits/"><div class="card-meta"><span class="card-icon">◒</span><span class="card-category">Kísérlet / 3D</span><span class="card-arrow">↗</span></div><div><h3>Fruits</h3><p>3D-s gyümölcsbemutató Three.js grafikával.</p></div></a>
-<a class="project-card" data-category="other" data-search="városbejáró térkép" href="/bumphack/"><div class="card-meta"><span class="card-icon">⌖</span><span class="card-category">Kísérlet / Térkép</span><span class="card-arrow">↗</span></div><div><h3>Városbejáró</h3><p>Járd be a város utcáit a térképen.</p></div></a>
-</div>
-<div class="empty" id="emptyState" role="status">Nincs találat. Próbálj másik keresést!</div>
-</section>
-<section class="feature wrap"><div class="feature-copy"><div class="feature-label">02 / Mindig mozgásban</div><h2>Az ötletek nem állnak meg.</h2><p>Új projektek, új kísérletek és új digitális élmények — ez a Fluxi.</p></div><a href="mailto:hello@fluxi.hu">Beszéljünk ↗</a></section>
+<section class="hero"><div class="hero-grid"></div><div class="hero-glow"></div><div class="hero-content wrap"><div class="eyebrow">Független digitális műhely · 2026</div><h1>Ötletekből<br><span>élmények.</span></h1><p class="hero-copy">Játékokat építünk, új technológiákat próbálunk ki, és digitális ötleteket formálunk működő projektekké. Üdv a Fluxi világában.</p><div class="hero-actions"><a class="primary" href="#projektek">Fedezd fel a projekteket <span>↘</span></a><a class="secondary" href="#kuldetes">Ismerd meg a Fluxit</a></div><div class="hero-note">F / <b>001</b> — IDEAS INTO REALITY</div></div></section>
+<section class="glass-strip wrap" id="kuldetes"><div class="strip-item"><strong>Digitális kísérletezés</strong><span>Új ötletek, technológiák és megoldások.</span></div><div class="strip-item"><strong>Játék és interaktivitás</strong><span>Világok, rendszerek és játszható élmények.</span></div><div class="strip-item"><strong>AI és fejlesztés</strong><span>Eszközök, prototípusok és saját projektek.</span></div></section>
+<section class="projects wrap" id="projektek"><div class="section-head"><div><div class="kicker">01 / Projektgyűjtemény</div><h2>Fedezd fel, mit<br>építünk.</h2></div><p>Minden projekt egy új kísérlet. Böngéssz a játékok, AI-fejlesztések és kreatív digitális alkotások között.</p></div>
+<div class="toolbar"><div class="filters" aria-label="Projektkategóriák"><button class="filter" data-filter="all" aria-pressed="true">Összes</button><button class="filter" data-filter="game" aria-pressed="false">Játékok</button><button class="filter" data-filter="ai" aria-pressed="false">AI & Tech</button><button class="filter" data-filter="learn" aria-pressed="false">Tanulás</button><button class="filter" data-filter="other" aria-pressed="false">Kísérletek</button></div><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="searchInput" type="search" placeholder="Projekt keresése..." aria-label="Projekt keresése"></label></div>
+<div class="grid" id="projectGrid">
+<a class="project" data-category="game" data-search="terra reborn bolygó túlélés játék" href="/terra/"><div class="project-top"><span class="project-icon">◈</span><span class="category">Játék / 2D</span><span class="arrow">↗</span></div><div><h3>Terra Reborn</h3><p>Fedezd fel és állítsd helyre a bolygókat.</p></div></a>
+<a class="project" data-category="game" data-search="terra apk mobil android" href="/terraapk/"><div class="project-top"><span class="project-icon">▣</span><span class="category">Játék / Mobil</span><span class="arrow">↗</span></div><div><h3>Terra APK</h3><p>A Terra Reborn mobilos változata.</p></div></a>
+<a class="project" data-category="game" data-search="játék 1 game" href="/jatek1/"><div class="project-top"><span class="project-icon">▤</span><span class="category">Játék</span><span class="arrow">↗</span></div><div><h3>Játék 1</h3><p>Nyisd meg a játékot.</p></div></a>
+<a class="project" data-category="game" data-search="játék 2 game" href="/jatek2/"><div class="project-top"><span class="project-icon">▦</span><span class="category">Játék</span><span class="arrow">↗</span></div><div><h3>Játék 2</h3><p>Nyisd meg a játékot.</p></div></a>
+<a class="project" data-category="game" data-search="játék 3 game" href="/jatek3/"><div class="project-top"><span class="project-icon">▧</span><span class="category">Játék</span><span class="arrow">↗</span></div><div><h3>Játék 3</h3><p>Nyisd meg a játékot.</p></div></a>
+<a class="project" data-category="game" data-search="duck smp minecraft" href="/ducksmp/"><div class="project-top"><span class="project-icon">◉</span><span class="category">Minecraft</span><span class="arrow">↗</span></div><div><h3>DuckSMP</h3><p>Minecraft projekt.</p></div></a>
+<a class="project" data-category="game" data-search="king smp minecraft" href="/kingsmp/"><div class="project-top"><span class="project-icon">♜</span><span class="category">Minecraft</span><span class="arrow">↗</span></div><div><h3>KingSMP</h3><p>Minecraft projekt.</p></div></a>
+<a class="project" data-category="game" data-search="crystal client minecraft launcher" href="/crystalclient/"><div class="project-top"><span class="project-icon">◇</span><span class="category">Minecraft / PC</span><span class="arrow">↗</span></div><div><h3>Crystal Client</h3><p>Saját Minecraft kliens projekt.</p></div></a>
+<a class="project" data-category="ai" data-search="vilmos x vilmosgpt ai asszisztens" href="/welcome/"><div class="project-top"><span class="project-icon">✳</span><span class="category">AI / Asszisztens</span><span class="arrow">↗</span></div><div><h3>VILMOS X</h3><p>Ismerd meg a Vilmos X kutatóasszisztenst.</p></div></a>
+<a class="project" data-category="ai" data-search="vilmos gpt 1.0 mesterséges intelligencia" href="https://vilmosgpt.lovable.app/" target="_blank" rel="noopener noreferrer"><div class="project-top"><span class="project-icon">⌘</span><span class="category">AI / Web</span><span class="arrow">↗</span></div><div><h3>Vilmos GPT 1.0</h3><p>AI-asszisztens webes kutatással és fájlelemzéssel.</p></div></a>
+<a class="project" data-category="ai" data-search="vilmos gpt 0.4 régi verzió" href="/vilmosgpt/"><div class="project-top"><span class="project-icon">⌗</span><span class="category">AI / Archívum</span><span class="arrow">↗</span></div><div><h3>Vilmos GPT 0.4</h3><p>Korábbi verzió.</p></div></a>
+<a class="project" data-category="ai" data-search="ai programozás fejlesztés" href="/aiprograming"><div class="project-top"><span class="project-icon">⌁</span><span class="category">AI / Fejlesztés</span><span class="arrow">↗</span></div><div><h3>AI Programozás</h3><p>AI és fejlesztés.</p></div></a>
+<a class="project" data-category="ai" data-search="rövid hasznos kódok fejlesztői" href="/okos"><div class="project-top"><span class="project-icon">⌘</span><span class="category">Fejlesztői eszköz</span><span class="arrow">↗</span></div><div><h3>Rövid hasznos kódok</h3><p>Apró fejlesztői segédletek.</p></div></a>
+<a class="project" data-category="learn" data-search="számok birodalma matematika" href="/szambirodalom/"><div class="project-top"><span class="project-icon">∑</span><span class="category">Tanulás</span><span class="arrow">↗</span></div><div><h3>A Számok Birodalma</h3><p>Játékos számolás és matematika.</p></div></a>
+<a class="project" data-category="learn" data-search="út a királynőhöz nat2020 tananyag" href="/utamatekhoz/"><div class="project-top"><span class="project-icon">♕</span><span class="category">Tanulás</span><span class="arrow">↗</span></div><div><h3>Út a királynőhöz</h3><p>Feladatok a NAT2020 tananyaghoz.</p></div></a>
+<a class="project" data-category="learn" data-search="szárnyalj történelem" href="/szárnyalj"><div class="project-top"><span class="project-icon">▧</span><span class="category">Tanulás</span><span class="arrow">↗</span></div><div><h3>Szárnyalj</h3><p>Történelemtanulás.</p></div></a>
+<a class="project" data-category="other" data-search="stílus 3d web" href="/stilus/"><div class="project-top"><span class="project-icon">◩</span><span class="category">Kísérlet / 3D</span><span class="arrow">↗</span></div><div><h3>Stílus</h3><p>3D és a web találkozása.</p></div></a>
+<a class="project" data-category="other" data-search="particle részecske szimuláció" href="/particle/"><div class="project-top"><span class="project-icon">⁙</span><span class="category">Kísérlet / WebGL</span><span class="arrow">↗</span></div><div><h3>Particle</h3><p>Interaktív részecskeszimuláció.</p></div></a>
+<a class="project" data-category="other" data-search="kocka 3d város szimulátor" href="/kocka/"><div class="project-top"><span class="project-icon">▣</span><span class="category">Kísérlet / 3D</span><span class="arrow">↗</span></div><div><h3>Kocka</h3><p>Interaktív 3D-s város- és formaszimulátor.</p></div></a>
+<a class="project" data-category="other" data-search="fruits gyümölcs three js" href="/fruits/"><div class="project-top"><span class="project-icon">◒</span><span class="category">Kísérlet / 3D</span><span class="arrow">↗</span></div><div><h3>Fruits</h3><p>3D-s gyümölcsbemutató Three.js grafikával.</p></div></a>
+<a class="project" data-category="other" data-search="városbejáró térkép" href="/bumphack/"><div class="project-top"><span class="project-icon">⌖</span><span class="category">Kísérlet / Térkép</span><span class="arrow">↗</span></div><div><h3>Városbejáró</h3><p>Járd be a város utcáit a térképen.</p></div></a>
+</div><div class="empty" id="emptyState" role="status">Nincs találat. Próbálj másik keresést!</div></section>
+<section class="feature wrap"><div class="feature-copy"><div class="kicker">02 / Mindig mozgásban</div><h2>Az ötletek nem állnak meg.</h2><p>Új projektek, új kísérletek és új digitális élmények — ez a Fluxi.</p></div><a href="mailto:hello@fluxi.hu">Beszéljünk ↗</a></section>
 </main>
-<footer class="site-footer wrap"><a class="footer-brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true" shape-rendering="crispEdges"><path d="M7 52 20 10h39l-6 13H29l-3 8h21l-5 12H21l-3 9H7Z" fill="#f4f4f0"/></svg>Fluxi</a><span class="footer-sep"></span><span>© <span id="year"></span> Fluxi. Minden jog fenntartva.</span><span class="footer-spacer"></span><span class="footer-note">IDEAS INTO REALITY</span></footer>
+<footer class="footer wrap"><a class="footer-brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M7 52 20 10h39l-6 13H29l-3 8h21l-5 12H21l-3 9H7Z" fill="#f4eaff"/></svg>Fluxi</a><span class="sep"></span><span>© <span id="year"></span> Fluxi. Minden jog fenntartva.</span><span class="spacer"></span><span class="footer-note">IDEAS INTO REALITY</span></footer>
 <script>
-(() => {
- const cards=[...document.querySelectorAll('.project-card')];
- const filters=[...document.querySelectorAll('.filter')];
- const input=document.getElementById('searchInput');
- const empty=document.getElementById('emptyState');
- let active='all';
- function apply(){
-  const q=input.value.trim().toLocaleLowerCase('hu');let count=0;
-  cards.forEach(card=>{
-   const hay=(card.innerText+' '+(card.dataset.search||'')).toLocaleLowerCase('hu');
-   const show=(active==='all'||card.dataset.category===active)&&(!q||hay.includes(q));
-   card.hidden=!show;if(show)count++;
-  });
-  empty.classList.toggle('show',count===0);
- }
- filters.forEach(btn=>btn.addEventListener('click',()=>{
-  active=btn.dataset.filter;
-  filters.forEach(item=>item.setAttribute('aria-pressed',String(item===btn)));
-  apply();
- }));
- input.addEventListener('input',apply);
- document.getElementById('year').textContent=new Date().getFullYear();
-})();
+(()=>{const cards=[...document.querySelectorAll('.project')],filters=[...document.querySelectorAll('.filter')],input=document.getElementById('searchInput'),empty=document.getElementById('emptyState');let active='all';function apply(){const q=input.value.trim().toLocaleLowerCase('hu');let count=0;cards.forEach(card=>{const hay=(card.innerText+' '+(card.dataset.search||'')).toLocaleLowerCase('hu');const show=(active==='all'||card.dataset.category===active)&&(!q||hay.includes(q));card.hidden=!show;if(show)count++});empty.classList.toggle('show',count===0)}filters.forEach(btn=>btn.addEventListener('click',()=>{active=btn.dataset.filter;filters.forEach(item=>item.setAttribute('aria-pressed',String(item===btn)));apply()}));input.addEventListener('input',apply);document.getElementById('year').textContent=new Date().getFullYear()})();
 </script>
 </body>
 </html>
