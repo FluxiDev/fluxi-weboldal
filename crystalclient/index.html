@@ -1,307 +1,202 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Crystal Client – Minecraft launcher download</title>
 <meta name="description" content="Crystal Client – our own Minecraft launcher with 40 mods, offline play and bundled Java. Download for Windows.">
-<meta name="theme-color" content="#0d0e12">
-<link rel="icon" type="image/png" href="icon.png">
+<meta property="og:title" content="Crystal Client – Minecraft launcher">
+<meta property="og:description" content="40 built-in mods, offline play and bundled Java. Download for Windows.">
+<meta property="og:image" content="https://fluxi.hu/crystalclient/icon.png">
+<meta property="og:url" content="https://fluxi.hu/crystalclient/">
+<meta name="theme-color" content="#05060f">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0d0e12;--panel:#14161c;--line:#2a2d35;--txt:#f4f5f7;--muted:#8c909b;--acc:#4cd2fa;
-    --c1:#5b6cf7;--c2:#a855f7;--c3:#4cd2fa;--c4:#3ae7a0;--c5:#facd50;--c6:#ff6484;
-    --sans:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
-    --mono:"JetBrains Mono","Cascadia Mono","SF Mono",ui-monospace,Consolas,monospace;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:70px}
-  body{background:var(--bg);color:var(--txt);font-family:var(--sans);line-height:1.55;min-height:100vh;-webkit-font-smoothing:antialiased}
-  a{color:inherit;text-decoration:none}
-  :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-  .dim{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-  .wrap{width:min(1120px,100% - 44px);margin-inline:auto}
-
-  /* felső sáv */
-  header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;gap:14px;min-height:51px;padding:0 22px}
-  .brand{align-self:stretch;display:flex;align-items:center;gap:12px;padding-right:18px;border-right:1px solid var(--line);font-size:17px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-  .mark{width:28px;height:28px;border-radius:7px;object-fit:cover;background:var(--c1)}
-  .links{flex:1;display:flex;align-items:center;gap:4px}
-  .links a:not(.btn){font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:8px 10px;transition:color .15s}
-  .links a:not(.btn):hover{color:#fff}
-  .links .btn{margin-left:auto}
-
-  /* gombok */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:var(--bg);border:1px solid #fff;font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:14px 20px;transition:background .15s,color .15s,border-color .15s}
-  .btn:hover{background:transparent;color:#fff}
-  .btn.sm{padding:9px 14px;font-size:11px}
-  .btn.o{background:none;color:var(--txt);border-color:var(--line)}
-  .btn.o:hover{border-color:#fff}
-  .dl{gap:16px;padding:16px 26px;text-align:left}
-  .dl .ico{font-size:22px;line-height:1}
-  .dl .s{display:block;margin-top:3px;font-weight:500;font-size:10.5px;letter-spacing:.1em;opacity:.7}
-
-  /* rács */
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));padding:0 1px 1px 0}
-  .grid.g1{grid-template-columns:1fr}
-  .grid.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-  .cell{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);margin:0 -1px -1px 0}
-  .head{display:flex;align-items:center;justify-content:space-between;gap:12px;height:42px;padding:0 20px;border-bottom:1px solid var(--line)}
-  .badge{background:var(--c,var(--c1));color:var(--bg);font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;white-space:nowrap}
-  .body{padding:20px;flex:1}
-  .body h3{font-size:18px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
-  .body p{color:var(--muted);font-size:14px;line-height:1.65}
-  .body p b,.step b{color:var(--txt)}
-  .cyc .cell:nth-child(6n+2) .badge{--c:var(--c2)}
-  .cyc .cell:nth-child(6n+3) .badge{--c:var(--c3)}
-  .cyc .cell:nth-child(6n+4) .badge{--c:var(--c4)}
-  .cyc .cell:nth-child(6n+5) .badge{--c:var(--c5)}
-  .cyc .cell:nth-child(6n+6) .badge{--c:var(--c6)}
-  .sec{margin:46px 0 16px}
-  .sec h2{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:8px 0}
-  .sec .lead{color:var(--muted);max-width:620px;font-size:15.5px}
-  .tag{--c:var(--c3);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;font-style:normal}
-
-  /* hero */
-  .hero{padding:44px 28px 38px}
-  h1{font-size:clamp(36px,7.4vw,72px);font-weight:800;letter-spacing:-.02em;line-height:1.04}
-  h1 span{color:var(--acc)}
-  .hero p.lead{max-width:680px;margin-top:18px;color:var(--muted);font-size:17px}
-  .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
-  .fine{margin-top:18px;color:var(--muted);font-size:13.5px}
-  .fine b{color:var(--txt)}
-  .stat{padding:18px 20px}
-  .stat b{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
-  .stats{margin-top:22px}
-
-  /* app ablak */
-  .shot{margin-top:22px}
-  .bar-top{display:flex;align-items:center;gap:14px;padding:0 14px;height:42px;border-bottom:1px solid var(--line)}
-  .bar-top .t{font:700 12px var(--mono);letter-spacing:.2em}
-  .bar-top .sub{font:500 11px var(--mono);letter-spacing:.1em;color:var(--acc)}
-  .wins{margin-left:auto;display:flex;gap:14px;font:500 12px var(--mono);color:var(--muted)}
-  .shot-body{display:grid;grid-template-columns:186px 1fr}
-  .side{padding:18px 14px;border-right:1px solid var(--line)}
-  .side .lbl{font:500 10.5px var(--mono);letter-spacing:.18em;color:var(--muted);margin-bottom:12px}
-  .navi{display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:13.5px;font-weight:600;color:var(--muted);margin-bottom:4px}
-  .navi.on{background:#fff;color:var(--bg)}
-  .navi .sq{width:12px;height:12px;background:currentColor}
-  .side .info{margin-top:22px;padding:12px;border:1px solid var(--line);font-size:11.5px;color:var(--muted)}
-  .main{padding:22px;display:grid;gap:16px;min-width:0}
-  .m-title{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-  .m-title h3{font-size:22px;font-weight:700}
-  .badges{display:flex;gap:8px;flex-wrap:wrap}
-  .panel{border:1px solid var(--line);background:var(--panel);padding:18px}
-  .panel .cap{font:500 10.5px var(--mono);letter-spacing:.18em;color:var(--muted);margin-bottom:10px}
-  .select{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;background:var(--bg);border:1px solid var(--line);font-size:14px;font-weight:600}
-  .select i{font-style:normal;color:var(--muted)}
-  .play{margin-top:14px;text-align:center;background:#fff;color:var(--bg);font:700 13px var(--mono);letter-spacing:.14em;padding:15px}
-  .modes{margin-top:12px}
-  .mode{padding:11px 14px;border:1px solid var(--line);text-align:center;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
-  .meter{height:8px;margin-top:14px;border:1px solid var(--line);background:var(--bg)}
-  .meter i{display:block;height:100%;width:38%;background:var(--c1)}
-  .fcard{padding:14px}
-  .fcard .ic{width:12px;height:12px;background:var(--c,var(--c1));margin-bottom:10px}
-  .fcard b{display:block;font-size:13.5px;margin-bottom:3px}
-  .fcard span{font-size:12px;color:var(--muted)}
-
-  /* telepítés */
-  .step{padding:20px;color:var(--muted);font-size:14px;line-height:1.65}
-  .step h3{color:var(--txt);font-size:17px;font-weight:700;margin-bottom:8px}
-  .cols{display:grid;grid-template-columns:1.05fr .95fr;padding:0 1px 1px 0;margin-top:22px}
-  .req div{display:flex;justify-content:space-between;gap:18px;padding:15px 20px;border-bottom:1px solid var(--line);font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-  .req div:last-child{border-bottom:0}
-  .req span{font:400 14px var(--sans);letter-spacing:0;text-transform:none;color:var(--txt);text-align:right}
-  .note .body p{color:#c9ccd4}
-  .faq{margin-top:22px}
-  details{border:1px solid var(--line);margin-bottom:-1px}
-  summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;padding:16px 20px;font-size:15px;font-weight:600;transition:background .15s}
-  summary:hover{background:var(--panel)}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";font:400 20px/1 var(--mono);color:var(--acc)}
-  details[open] summary::after{content:"–"}
-  details p{padding:0 20px 18px;color:var(--muted);font-size:14px;line-height:1.65}
-  details p b{color:var(--txt)}
-  .final{padding:22px 20px}
-
-  footer{margin-top:46px;border-top:1px solid var(--line)}
-  footer .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center;min-height:40px;padding:10px 0}
-  footer a:hover{color:var(--acc)}
-  footer b{color:var(--txt)}
-
-  @media(max-width:820px){.cols{grid-template-columns:1fr}}
-  @media(max-width:720px){
-    .nav{padding:0 14px;gap:10px}
-    .brand{padding-right:12px;font-size:14px}
-    .links a:not(.btn){display:none}
-    .hero{padding:30px 20px}
-    .shot-body{grid-template-columns:1fr}
-    .side{border-right:0;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto}
-    .side .lbl,.side .info{display:none}
-    .navi{white-space:nowrap;margin-bottom:0}
-  }
+:root{--bg:#05060f;--panel:#0b0e1c;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.18);--text:#eef1ff;--mute:#9aa3c7;--cy:#7fe3ff;--blue:#5b6bff;--violet:#b06bff;--pink:#ff4fa3;--font:"Outfit",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem;background:var(--bg)}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:12px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.nav{position:fixed;top:max(.75rem,env(safe-area-inset-top));left:0;right:0;z-index:50;display:flex;justify-content:center;padding:0 1rem}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;width:min(800px,100%);padding:.55rem .6rem .55rem 1rem;border:1px solid var(--line2);border-radius:999px;background:rgba(10,12,26,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 10px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.05rem;letter-spacing:.02em;white-space:nowrap}
+.logo img{width:32px;height:32px;border-radius:9px;object-fit:cover;box-shadow:0 0 18px rgba(127,227,255,.5)}
+.logo small{color:var(--mute);font-weight:500}
+.links{display:flex;gap:1.5rem;color:var(--mute);font-weight:500}
+.links a:hover{color:var(--text)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.7rem 1.3rem;border-radius:999px;font-weight:600;font-size:1rem;border:1px solid var(--line2);transition:transform .15s,box-shadow .2s,background .2s}
+.pill:active{transform:scale(.97)}
+.pill.main{background:linear-gradient(135deg,#4f7dff,#8b5cf6);border-color:transparent;box-shadow:0 0 0 1px rgba(255,255,255,.14) inset,0 8px 40px rgba(110,100,255,.55)}
+.pill.main:hover{box-shadow:0 0 0 1px rgba(255,255,255,.22) inset,0 10px 56px rgba(130,110,255,.85)}
+.pill.ghost{background:rgba(255,255,255,.03)}
+.pill.ghost:hover{background:rgba(255,255,255,.08)}
+.pill.sm{padding:.5rem 1.05rem;font-size:.95rem}
+.hero{position:relative;padding:9.5rem 0 5rem;text-align:center;isolation:isolate;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:radial-gradient(rgba(150,170,255,.35) 1px,transparent 1.4px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000,transparent 75%)}
+.hero::after{content:"";position:absolute;top:-14rem;left:50%;width:46rem;max-width:140vw;height:28rem;transform:translateX(-50%);z-index:-1;background:radial-gradient(closest-side,rgba(127,227,255,.3),rgba(91,107,255,.2) 60%,transparent);filter:blur(30px)}
+.glow{position:absolute;left:50%;bottom:-18rem;width:min(1100px,150vw);height:34rem;transform:translateX(-50%);z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(176,107,255,.55),rgba(91,107,255,.45) 45%,rgba(127,227,255,.25) 70%,transparent);filter:blur(40px);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(-46%) scale(1.06)}}
+.gem{width:84px;height:84px;margin:0 auto 1.4rem;border-radius:24px;object-fit:cover;box-shadow:0 0 70px rgba(127,227,255,.55),0 0 0 1px rgba(255,255,255,.2)}
+.tag{display:inline-flex;gap:.6rem;align-items:center;padding:.4rem 1.1rem;border:1px solid var(--line2);border-radius:999px;background:rgba(255,255,255,.04);color:var(--mute);font-size:.95rem}
+.tag b{color:var(--cy);font-weight:600}
+h1{margin:1.4rem auto 0;max-width:12ch;font-size:clamp(3rem,10.5vw,6.4rem);line-height:1;letter-spacing:-.04em;font-weight:700;background:linear-gradient(180deg,#fff 30%,#a9c4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:38rem;margin:1.5rem auto 0;color:var(--mute);font-size:clamp(1.05rem,2.6vw,1.25rem)}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:.9rem;margin-top:2.2rem}
+.cta .pill{min-width:15rem;padding:1.05rem 1.6rem;font-size:1.1rem}
+.note{margin-top:1.2rem;color:var(--mute);font-size:.95rem}
+.note b{color:var(--text);font-weight:500}
+.mock{max-width:840px;margin:4.5rem auto 0;border:1px solid var(--line2);border-radius:26px;background:rgba(9,11,24,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);text-align:left;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 30px 80px rgba(0,0,0,.55)}
+.tb{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.1rem;border-bottom:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--mute);font-size:.82rem}
+.tb b{color:var(--text);letter-spacing:.08em}
+.tb i{font-style:normal;letter-spacing:.4em}
+.bd{display:grid;grid-template-columns:160px 1fr}
+.sd{display:grid;align-content:start;gap:.3rem;padding:1.1rem;border-right:1px solid var(--line)}
+.sd small{margin-bottom:.4rem;color:#6b7399;font-size:.75rem;letter-spacing:.14em}
+.sd span{padding:.55rem .8rem;border-radius:12px;color:var(--mute)}
+.sd span.on{background:linear-gradient(135deg,rgba(79,125,255,.35),rgba(139,92,246,.3));color:var(--text)}
+.ct{padding:1.6rem}
+.ct h3{font-size:1.3rem;letter-spacing:-.02em}
+.bd2{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.bd2 em{font-style:normal;padding:.15rem .7rem;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--cy);font-size:.75rem;letter-spacing:.08em}
+.sel{display:flex;justify-content:space-between;margin-top:1.1rem;padding:.7rem 1rem;border:1px solid var(--line2);border-radius:14px;background:rgba(255,255,255,.04);color:var(--mute)}
+.sel b{color:var(--text);font-weight:500}
+.go{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem}
+.go span{padding:.8rem 1.6rem;border-radius:14px;font-weight:700;letter-spacing:.06em}
+.go .p{background:linear-gradient(135deg,#4f7dff,#8b5cf6);box-shadow:0 8px 30px rgba(110,100,255,.5)}
+.go .o{border:1px solid var(--line2);background:rgba(255,255,255,.04);font-weight:500;letter-spacing:0}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:1.2rem;color:var(--mute);font-size:.85rem}
+.mini b{display:block;color:var(--text);font-size:.95rem}
+.fine{margin-top:1rem;color:#6b7399;font-size:.8rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:4rem auto 0;max-width:900px;border:1px solid var(--line);border-radius:28px;background:rgba(9,11,24,.6);overflow:hidden}
+.stats div{padding:1.4rem;text-align:center}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{display:block;font-size:2.3rem;line-height:1.1;letter-spacing:-.03em;background:linear-gradient(135deg,var(--cy),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{color:var(--mute);font-size:.95rem}
+.sec{padding:6rem 0 0}
+.head h2{font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;letter-spacing:-.035em;font-weight:700;background:linear-gradient(180deg,#fff 35%,#a9bbff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.head p{max-width:34rem;margin-top:.9rem;color:var(--mute);font-size:1.1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin-top:2.4rem}
+.card{--mx:50%;--my:50%;position:relative;isolation:isolate;display:flex;flex-direction:column;gap:.4rem;min-height:15rem;padding:1.6rem;border:1px solid var(--line2);border-radius:30px;background:radial-gradient(130% 95% at 50% 130%,color-mix(in srgb,var(--acc) 80%,#1a0f3a) 0,color-mix(in srgb,var(--acc) 38%,#070a1c) 48%,#070a1c 82%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);transition:border-color .25s,transform .25s,box-shadow .25s}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:0;background:radial-gradient(340px circle at var(--mx) var(--my),rgba(255,255,255,.16),transparent 60%);transition:opacity .3s;pointer-events:none}
+.card::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(rgba(255,255,255,.45) 1px,transparent 1.3px) 0 0/26px 26px;opacity:.3;-webkit-mask-image:linear-gradient(#000,transparent 65%);mask-image:linear-gradient(#000,transparent 65%);pointer-events:none}
+.card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.4);box-shadow:0 24px 60px -20px color-mix(in srgb,var(--acc) 75%,transparent),inset 0 1px 0 rgba(255,255,255,.2)}
+.card:hover::before{opacity:1}
+.n{display:grid;place-items:center;width:46px;height:46px;margin-bottom:auto;border-radius:15px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);font-weight:600}
+.card h3{margin-top:1.2rem;font-size:1.3rem;line-height:1.2;font-weight:700;letter-spacing:-.025em;text-shadow:0 1px 14px rgba(0,0,0,.3)}
+.card p{color:rgba(255,255,255,.82);font-size:.98rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-top:2.4rem}
+.step{padding:1.6rem;border:1px solid var(--line2);border-radius:30px;background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.012) 45%),var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.step span{display:block;font-size:3.2rem;line-height:1;font-weight:700;letter-spacing:-.05em;background:linear-gradient(135deg,var(--cy),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{margin-top:.8rem;font-size:1.35rem;letter-spacing:-.02em}
+.step p{margin-top:.4rem;color:var(--mute)}
+.step b{color:var(--text);font-weight:500}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.4rem}
+.box{padding:1.6rem;border:1px solid var(--line2);border-radius:30px;background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.012) 45%),var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.box h3{margin-bottom:.8rem;font-size:1.3rem;letter-spacing:-.02em}
+.spec div{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 0;border-top:1px solid var(--line)}
+.spec div:first-of-type{border-top:0}
+.spec span{color:var(--mute)}
+.spec b{font-weight:500;text-align:right}
+.warn{background:radial-gradient(120% 80% at 50% 130%,rgba(255,170,60,.3),transparent 65%),linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.01) 45%),var(--panel);border-color:rgba(255,190,90,.35)}
+.warn p{color:#d6dbf5}
+.warn p+p{margin-top:.8rem;color:var(--mute)}
+.warn b{color:#fff;font-weight:600}
+.faq{display:grid;gap:.7rem;margin-top:2.4rem}
+.faq details{padding:1.1rem 1.4rem;border:1px solid var(--line2);border-radius:22px;background:rgba(255,255,255,.03)}
+.faq summary{cursor:pointer;font-weight:600;font-size:1.08rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--cy);font-size:1.3rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin-top:.7rem;color:var(--mute)}
+.faq b{color:var(--text);font-weight:500}
+.fin{padding:6rem 0}
+.panel{position:relative;overflow:hidden;padding:clamp(2.5rem,8vw,5.5rem) 1.5rem;border-radius:36px;text-align:center;background:radial-gradient(120% 90% at 50% 120%,#c06bff 0,#5b6bff 40%,#1b3a9e 70%,#070a1c);border:1px solid var(--line2)}
+.panel::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.4) 1px,transparent 1.3px);background-size:28px 28px;opacity:.35;-webkit-mask-image:linear-gradient(#000,transparent 70%);mask-image:linear-gradient(#000,transparent 70%);pointer-events:none}
+.panel>*{position:relative}
+.panel small{display:block;margin-bottom:1rem;color:rgba(255,255,255,.8);font-size:1rem}
+.panel h2{max-width:16ch;margin:0 auto 2rem;font-size:clamp(2.1rem,7vw,3.9rem);line-height:1.03;letter-spacing:-.04em;font-weight:700}
+.panel .pill{background:#fff;color:#0a0d22;border-color:transparent;padding:1.05rem 2rem;font-size:1.1rem}
+.panel .pill:hover{box-shadow:0 10px 50px rgba(255,255,255,.4)}
+footer{border-top:1px solid var(--line);padding:2rem 0 calc(2rem + env(safe-area-inset-bottom));color:var(--mute);font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between}
+footer a{color:var(--cy)}
+@media(max-width:760px){.links{display:none}.cta .pill{width:100%}.hero{padding-top:8rem}.bd{grid-template-columns:1fr}.sd{display:none}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}.two{grid-template-columns:1fr}.mini{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.glow{animation:none}*{transition:none!important}}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="nav">
-    <a class="brand" href="/crystalclient/"><img class="mark" src="icon.png" alt=""><span>CRYSTAL&nbsp;CLIENT v1</span></a>
-    <nav class="links">
-      <a href="#features">Features</a>
-      <a href="#installation">Installation</a>
-      <a href="#requirements">Requirements</a>
-      <a class="btn sm" href="https://github.com/vilmosvilmos2000-ai/fluxi-weboldal/releases/download/v1.0.0-mods/CrystalClient-Setup.exe">↓ Download</a>
-    </nav>
-  </div>
-</header>
-
-<div class="wrap">
-
-  <div class="sec" style="margin-top:22px"></div>
-  <div class="grid g1"><div class="cell">
-    <div class="head"><span class="badge" style="--c:var(--c3)">Fabric · 40 mod · 26.2</span><span class="dim">CrystalClient-Setup.exe</span></div>
-    <div class="hero">
-      <h1>CRYSTAL&nbsp;<span>CLIENT v1</span></h1>
-      <p class="lead">Our own Minecraft launcher, and it does not start an empty game: bundled Java, Microsoft account sign-in, offline mode, and 40 performance and quality-of-life (QoL) mods that are active from the very first launch.</p>
-      <div class="cta">
-        <a class="btn dl" href="https://github.com/vilmosvilmos2000-ai/fluxi-weboldal/releases/download/v1.0.0-mods/CrystalClient-Setup.exe">
-          <span class="ico">↓</span>
-          <span>Download the installer<span class="s">CrystalClient-Setup.exe · 864 MB</span></span>
-        </a>
-        <a class="btn o" href="#features">What's inside? ↓</a>
-      </div>
-      <p class="fine">Windows 10 / 11 · <b>no admin required</b> · English interface · the first launch downloads Minecraft 26.2</p>
-    </div>
-  </div></div>
-
-  <div class="grid stats cyc">
-    <div class="cell"><div class="head"><span class="badge">01</span></div><div class="stat"><b>40</b><span class="dim">Built-in mods</span></div></div>
-    <div class="cell"><div class="head"><span class="badge">02</span></div><div class="stat"><b>26.2</b><span class="dim">Game version</span></div></div>
-    <div class="cell"><div class="head"><span class="badge">03</span></div><div class="stat"><b>JDK 25</b><span class="dim">Bundled Java</span></div></div>
-    <div class="cell"><div class="head"><span class="badge">04</span></div><div class="stat"><b>offline</b><span class="dim">Playable offline</span></div></div>
-  </div>
-
-  <div class="grid g1 shot"><div class="cell">
-    <div class="bar-top">
-      <span class="t">CRYSTAL CLIENT</span>
-      <span class="sub">Minecraft · Java Edition launcher</span>
-      <span class="wins"><span>–</span><span>▢</span><span>✕</span></span>
-    </div>
-    <div class="shot-body">
-      <div class="side">
-        <div class="lbl">MENU</div>
-        <div class="navi on"><span class="sq"></span>Home</div>
-        <div class="navi"><span class="sq"></span>Settings</div>
-        <div class="navi"><span class="sq"></span>Account</div>
-        <div class="info">The game is downloaded from the official Mojang servers. The account is verified through Microsoft.</div>
-      </div>
-      <div class="main">
-        <div class="m-title">
-          <h3>Game</h3>
-          <div class="badges"><em class="tag">40 MOD</em><em class="tag" style="--c:var(--c2)">FABRIC</em><em class="tag" style="--c:var(--c4)">OFFLINE</em></div>
-        </div>
-        <div class="panel">
-          <div class="cap">VERSION</div>
-          <div class="select"><span>26.2 (locked)</span><i>▾</i></div>
-          <div class="play">▶ START GAME</div>
-          <div class="modes"><div class="mode">Play offline</div></div>
-          <div class="meter"><i></i></div>
-        </div>
-        <div class="grid">
-          <div class="cell fcard"><div class="ic"></div><b>High FPS</b><span>Optimised JVM flags</span></div>
-          <div class="cell fcard"><div class="ic" style="--c:var(--c2)"></div><b>Secure account</b><span>Official Microsoft sign-in</span></div>
-          <div class="cell fcard"><div class="ic" style="--c:var(--c4)"></div><b>Fast downloads</b><span>Parallel file downloads</span></div>
-        </div>
-      </div>
-    </div>
-  </div></div>
+<header class="nav"><div class="nav-in">
+<a class="logo" href="./" aria-label="Crystal Client home"><img src="icon.png" alt="" width="32" height="32" onerror="this.style.display='none'">CRYSTAL CLIENT <small>v1</small></a>
+<nav class="links" aria-label="Main"><a href="#features">Features</a><a href="#installation">Installation</a><a href="#requirements">Requirements</a></nav>
+<a class="pill main sm" href="https://github.com/vilmosvilmos2000-ai/fluxi-weboldal/releases/download/v1.0.0-mods/CrystalClient-Setup.exe">↓ Download</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<img class="gem" src="icon.png" alt="" width="84" height="84" onerror="this.style.display='none'">
+<div><span class="tag">Fabric · <b>40 mods</b> · 26.2</span></div>
+<h1>Crystal Client</h1>
+<p class="lead">Our own Minecraft launcher, and it does not start an empty game: bundled Java, Microsoft account sign-in, offline mode, and 40 performance and quality-of-life mods that are active from the very first launch.</p>
+<div class="cta"><a class="pill main" href="https://github.com/vilmosvilmos2000-ai/fluxi-weboldal/releases/download/v1.0.0-mods/CrystalClient-Setup.exe">↓ Download the installer</a><a class="pill ghost" href="#features">What’s inside? ↓</a></div>
+<p class="note">CrystalClient-Setup.exe · <b>Windows 10 / 11</b> · no admin required · English interface</p>
+<div class="mock" aria-hidden="true"><div class="tb"><b>CRYSTAL CLIENT <span style="font-weight:400;letter-spacing:0;color:var(--mute)">Minecraft · Java Edition launcher</span></b><i>–▢✕</i></div>
+<div class="bd"><div class="sd"><small>MENU</small><span class="on">Home</span><span>Settings</span><span>Account</span></div>
+<div class="ct"><h3>Game</h3><div class="bd2"><em>40 MOD</em><em>FABRIC</em><em>OFFLINE</em></div>
+<div class="sel"><span>VERSION</span><b>26.2 (locked) ▾</b></div><div class="go"><span class="p">▶ START GAME</span><span class="o">Play offline</span></div>
+<div class="mini"><div><b>High FPS</b>Optimised JVM flags</div><div><b>Secure account</b>Official Microsoft sign-in</div><div><b>Fast downloads</b>Parallel file downloads</div></div>
+<p class="fine">The game is downloaded from the official Mojang servers. The account is verified through Microsoft.</p>
+</div></div></div>
+<div class="stats"><div><b>40</b><span>Built-in mods</span></div><div><b>26.2</b><span>Game version</span></div><div><b>JDK 25</b><span>Bundled Java</span></div><div><b>Offline</b><span>Playable offline</span></div></div>
+</div><div class="glow" aria-hidden="true"></div></section>
+<section class="sec" id="features"><div class="wrap"><div class="head"><h2>Everything a modern Minecraft session needs.</h2><p>The launcher handles the game files, Java and the mods. All you have to do is press a button.</p></div><div class="grid" id="grid"></div></div></section>
+<section class="sec" id="installation"><div class="wrap"><div class="head"><h2>Three steps and you are playing.</h2></div><div class="steps">
+<div class="step"><span>01</span><h3>Download it</h3><p>Click the big download button and run the <b>CrystalClient-Setup.exe</b> file.</p></div>
+<div class="step"><span>02</span><h3>Install it</h3><p>A couple of seconds and you get a desktop and Start menu shortcut. No admin rights needed.</p></div>
+<div class="step"><span>03</span><h3>Launch it</h3><p>The first launch downloads the game and the mod loader, then you sign in with your Microsoft account, or hit <b>Play offline</b> straight away.</p></div>
+</div></div></section>
+<section class="sec" id="requirements"><div class="wrap"><div class="head"><h2>Requirements.</h2></div><div class="two">
+<div class="box spec"><h3>System</h3><div><span>System</span><b>Windows 10 / 11 (64-bit)</b></div><div><span>Memory</span><b>minimum 8 GB (16 GB recommended)</b></div><div><span>Free disk space</span><b>~1.5 GB including the game</b></div><div><span>Graphics</span><b>Vulkan or OpenGL 3.2+</b></div><div><span>Java</span><b>nothing to install, bundled JDK 25</b></div></div>
+<div class="box warn"><h3>Warning</h3><p>Windows may warn about an unknown publisher when you start the installer. This is normal SmartScreen behaviour for a freshly built, unsigned file: click <b>More info</b>, then <b>Run anyway</b>.</p><p>Crystal Client <b>does not contain</b> hacks, cheats or anything built to bypass the evaluation system, and it works in line with the rules and expectations of the game.</p></div>
 </div>
-
-<section id="features">
-  <div class="wrap">
-    <div class="sec">
-      <div class="dim">Features</div>
-      <h2>Everything a modern Minecraft session needs</h2>
-      <p class="lead">The launcher handles the game files, Java and the mods – all you have to do is press a button.</p>
-    </div>
-    <div class="grid cyc">
-      <div class="cell"><div class="head"><span class="badge">01</span></div><div class="body"><h3>Sodium + Lithium</h3><p>The biggest FPS jump you can get, plus much faster world simulation and tick rates.</p></div></div>
-      <div class="cell"><div class="head"><span class="badge">02</span></div><div class="body"><h3>ModernFix + FerriteCore</h3><p>Aggressive memory and loading optimisations – smaller RAM use, faster startup, smoother stutter.</p></div></div>
-      <div class="cell"><div class="head"><span class="badge">03</span></div><div class="body"><h3>More Culling + Entity Culling</h3><p>Hides entities, block faces and particles that cannot be seen, so more of your FPS budget goes where you look.</p></div></div>
-      <div class="cell"><div class="head"><span class="badge">04</span></div><div class="body"><h3>EMF + ETF</h3><p>Entity Model Features and Entity Texture Features: full shader support and custom player and mob models and textures.</p></div></div>
-      <div class="cell"><div class="head"><span class="badge">05</span></div><div class="body"><h3>AppleSkin</h3><p>Always shows food, saturation and exhaustion effects, so you stop guessing when you can eat.</p></div></div>
-      <div class="cell"><div class="head"><span class="badge">06</span></div><div class="body"><h3>FancyMenu + Watermedia</h3><p>A custom main menu with your own intro video, played back on the GPU with hardware decoding.</p></div></div>
-      <div class="cell"><div class="head"><span class="badge">07</span></div><div class="body"><h3>Flashback</h3><p>Record, rewind, edit and export gameplay replays, with full camera control.</p></div></div>
-      <div class="cell"><div class="head"><span class="badge">08</span></div><div class="body"><h3>Emotecraft + animations</h3><p>Emotes, custom player animations and an addon to record your own emote clips.</p></div></div>
-      <div class="cell"><div class="head"><span class="badge">09</span></div><div class="body"><h3>Cosmetica</h3><p>Your own skin on your player model, cosmetics in third person, and a clean first-person view.</p></div></div>
-      <div class="cell"><div class="head"><span class="badge">10</span></div><div class="body"><h3>HUD suite</h3><p>SpiffyHUD, EvergreenHUD, an armour HUD and a totem counter, all in one tidy overlay.</p></div></div>
-      <div class="cell"><div class="head"><span class="badge">11</span></div><div class="body"><h3>Mod Menu + one config screen</h3><p>Every mod is listed and configurable in a single place – no hunting through config files.</p></div></div>
-      <div class="cell"><div class="head"><span class="badge">12</span></div><div class="body"><h3>Play offline</h3><p>Play with your most recently used account without a connection – the token stays on your own machine.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="installation">
-  <div class="wrap">
-    <div class="sec">
-      <div class="dim">Installation</div>
-      <h2>Three steps and you are playing</h2>
-    </div>
-    <div class="grid g3 cyc">
-      <div class="cell"><div class="head"><span class="badge">01</span></div><div class="step"><h3>Download it</h3>Click the big download button and run the <b>CrystalClient-Setup.exe</b> file.</div></div>
-      <div class="cell"><div class="head"><span class="badge">02</span></div><div class="step"><h3>Install it</h3>A couple of seconds and you get a desktop and Start menu shortcut. No admin rights needed.</div></div>
-      <div class="cell"><div class="head"><span class="badge">03</span></div><div class="step"><h3>Launch it</h3>The first launch downloads the game and the mod loader, then you sign in with your Microsoft account – or hit <b>Play offline</b> straight away.</div></div>
-    </div>
-
-    <div class="cols">
-      <div class="cell req">
-        <div>System <span>Windows 10 / 11 (64-bit)</span></div>
-        <div>Memory <span>minimum 8 GB (16 GB recommended)</span></div>
-        <div>Free disk space <span>~1.5 GB including the game</span></div>
-        <div>Graphics <span>Vulkan or OpenGL 3.2+</span></div>
-        <div>Java <span>nothing to install – the bundled JDK 25 is used</span></div>
-      </div>
-      <div class="cell note">
-        <div class="head"><span class="badge" style="--c:var(--c5)">Warning</span></div>
-        <div class="body"><p>Windows may warn about an unknown publisher when you start the installer. This is normal SmartScreen behaviour for a freshly built, unsigned file: click <b>More info</b>, then <b>Run anyway</b>.<br><br>
-        Crystal Client <b>does not contain</b> hacks, cheats or anything built to bypass the evaluation system, and it works in line with the rules and expectations of the game.</p></div>
-      </div>
-    </div>
-
-    <div class="faq">
-      <details><summary>Do I need to install anything for Minecraft?</summary><p>No. The installer uses the bundled JDK 25, and the launcher downloads the game files and the Fabric mods.</p></details>
-      <details><summary>Does it work without an internet connection?</summary><p>Yes. Once you have signed in, the <b>Play offline</b> button starts the game with your saved account – the game files and the mods are already on disk by then.</p></details>
-      <details><summary>Do the mods get updated?</summary><p>Yes. On startup the launcher asks Mojang's and Fabric's servers and downloads the current versions. The bundle is tied to a specific game version, not to your PC.</p></details>
-      <details><summary>Where does the program install?</summary><p>Into the <b>%LOCALAPPDATA%\CrystalClient</b> folder, under your user account – no admin rights needed, and it does not touch Program Files.</p></details>
-    </div>
-  </div>
-</section>
-
-<section id="requirements">
-  <div class="wrap">
-    <div class="sec">
-      <div class="dim">Ready?</div>
-      <h2>Download it and you are at the main menu</h2>
-    </div>
-    <div class="grid g1"><div class="cell final">
-      <div class="cta" style="margin-top:0">
-        <a class="btn dl" href="https://github.com/vilmosvilmos2000-ai/fluxi-weboldal/releases/download/v1.0.0-mods/CrystalClient-Setup.exe">
-          <span class="ico">↓</span>
-          <span>CrystalClient-Setup.exe<span class="s">948 MB · Windows 10 / 11</span></span>
-        </a>
-      </div>
-    </div></div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap row">
-    <span class="dim"><b>CRYSTAL CLIENT</b> · <a href="/">fluxi.hu</a></span>
-    <span class="dim">Unofficial launcher. Not affiliated with Mojang / Microsoft.</span>
-  </div>
-</footer>
-
+<div class="faq">
+<details><summary>Do I need to install anything for Minecraft?</summary><p>No. The installer uses the bundled JDK 25, and the launcher downloads the game files and the Fabric mods.</p></details>
+<details><summary>Does it work without an internet connection?</summary><p>Yes. Once you have signed in, the <b>Play offline</b> button starts the game with your saved account. The game files and the mods are already on disk by then.</p></details>
+<details><summary>Do the mods get updated?</summary><p>Yes. On startup the launcher asks Mojang’s and Fabric’s servers and downloads the current versions. The bundle is tied to a specific game version, not to your PC.</p></details>
+<details><summary>Where does the program install?</summary><p>Into the <b>%LOCALAPPDATA%\CrystalClient</b> folder, under your user account. No admin rights needed, and it does not touch Program Files.</p></details>
+</div></div></section>
+<section class="fin"><div class="wrap"><div class="panel"><small>Ready?</small><h2>Download it and you are at the main menu.</h2>
+<a class="pill" href="https://github.com/vilmosvilmos2000-ai/fluxi-weboldal/releases/download/v1.0.0-mods/CrystalClient-Setup.exe">↓ CrystalClient-Setup.exe</a>
+<p style="margin-top:1rem;color:rgba(255,255,255,.75);font-size:.95rem">Windows 10 / 11</p></div></div></section>
+</main>
+<footer><div class="wrap"><span><b style="color:var(--text)">CRYSTAL CLIENT</b> · <a href="https://fluxi.hu/">fluxi.hu</a></span><span>Unofficial launcher. Not affiliated with Mojang / Microsoft.</span></div></footer>
+<script>
+const F=[
+["Sodium + Lithium","The biggest FPS jump you can get, plus much faster world simulation and tick rates.","#4f9dff"],
+["ModernFix + FerriteCore","Aggressive memory and loading optimisations: smaller RAM use, faster startup, smoother stutter.","#8b6cff"],
+["More Culling + Entity Culling","Hides entities, block faces and particles that cannot be seen, so more of your FPS budget goes where you look.","#2fc7d9"],
+["EMF + ETF","Entity Model Features and Entity Texture Features: full shader support and custom player and mob models and textures.","#ff4fa3"],
+["AppleSkin","Always shows food, saturation and exhaustion effects, so you stop guessing when you can eat.","#4f9dff"],
+["FancyMenu + Watermedia","A custom main menu with your own intro video, played back on the GPU with hardware decoding.","#8b6cff"],
+["Flashback","Record, rewind, edit and export gameplay replays, with full camera control.","#2fc7d9"],
+["Emotecraft + animations","Emotes, custom player animations and an addon to record your own emote clips.","#ff4fa3"],
+["Cosmetica","Your own skin on your player model, cosmetics in third person, and a clean first-person view.","#4f9dff"],
+["HUD suite","SpiffyHUD, EvergreenHUD, an armour HUD and a totem counter, all in one tidy overlay.","#8b6cff"],
+["Mod Menu + one config screen","Every mod is listed and configurable in a single place. No hunting through config files.","#2fc7d9"],
+["Play offline","Play with your most recently used account without a connection. The token stays on your own machine.","#ff4fa3"]
+];
+const g=document.getElementById("grid");
+F.forEach((f,i)=>{
+const c=document.createElement("div");c.className="card";c.style.setProperty("--acc",f[2]);
+const n=document.createElement("span");n.className="n";n.textContent=String(i+1).padStart(2,"0");
+const h=document.createElement("h3");h.textContent=f[0];
+const p=document.createElement("p");p.textContent=f[1];
+c.append(n,h,p);g.append(c);
+});
+document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".card");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--mx",e.clientX-r.left+"px");c.style.setProperty("--my",e.clientY-r.top+"px")});
+</script>
 </body>
 </html>
