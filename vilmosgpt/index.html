@@ -32,262 +32,80 @@
   <script type="text/javascript" src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <style>
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap');
-:root{
-  color-scheme:dark;
-  --bg:#05060f;--panel:#0b0d1b;--panel-2:#101329;--line:rgba(190,198,255,.13);
-  --text:#f6f7ff;--muted:#a3abc9;--blue:#6488ff;--violet:#9a68ff;--pink:#e879d8;
-  --cyan:#76dcff;--glass:rgba(15,18,39,.76);
-  font-family:'Outfit',ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{color-scheme:dark;--bg:#080910;--surface:#10121c;--surface2:#151827;--line:rgba(255,255,255,.085);--muted:#9298ad;--text:#f4f5fb;--blue:#8b9cff;--violet:#b28aff;--mint:#8de4d0;font-family:'DM Sans',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;width:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:'Outfit',ui-sans-serif,system-ui,sans-serif}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 55% 40% at 50% -12%,rgba(83,104,255,.23),transparent 72%),radial-gradient(ellipse 36% 38% at 92% 100%,rgba(173,76,220,.12),transparent 70%),radial-gradient(ellipse 28% 28% at 4% 72%,rgba(46,125,255,.09),transparent 72%)}
-body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.19;background-image:radial-gradient(rgba(194,204,255,.35) .7px,transparent .7px);background-size:27px 27px;mask-image:linear-gradient(to bottom,black,transparent 90%);-webkit-mask-image:linear-gradient(to bottom,black,transparent 90%)}
-button,input,textarea{font:inherit}
-button{color:inherit}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid rgba(126,157,255,.95);outline-offset:3px}
-.app{position:relative;z-index:1;display:grid;grid-template-columns:258px minmax(0,1fr) 292px;grid-template-rows:76px minmax(0,1fr);height:100dvh;width:100%;overflow:hidden;isolation:isolate}
-.header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 25px;padding-top:env(safe-area-inset-top,0px);background:rgba(7,8,19,.78);border-bottom:1px solid var(--line);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);z-index:30}
-.header-left{display:flex;align-items:center;gap:13px;min-width:0;flex:1}
-.header-logo{width:42px;height:42px;min-width:42px;border-radius:15px;object-fit:cover;image-rendering:auto;background:linear-gradient(135deg,#6688ff,#ad68ef);box-shadow:0 0 28px rgba(106,122,255,.28);display:block;flex-shrink:0;padding:2px}
-.header h1{font-size:19px;font-weight:700;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none;background:linear-gradient(100deg,#fff 15%,#c9d4ff 58%,#bca2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
-#theme-toggle{border:1px solid var(--line);background:rgba(255,255,255,.055);color:#e8eaff;border-radius:13px;width:40px;height:40px;cursor:pointer;font-size:16px;transition:.2s}
-#theme-toggle:hover{background:rgba(120,139,255,.16);border-color:rgba(140,155,255,.38);transform:translateY(-1px)}
-.btn-google{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#f5f6ff;border-radius:999px;padding:9px 16px;cursor:pointer;font-size:13px;font-weight:600;transition:.2s}
-.btn-google:before{content:"↗";font-size:15px;color:#aab8ff}
-.btn-google:hover{background:rgba(255,255,255,.12);border-color:rgba(154,169,255,.42)}
-.btn-google span.label{display:inline}
-.user-chip{display:none;align-items:center;gap:8px;background:rgba(255,255,255,.065);border:1px solid var(--line);border-radius:999px;padding:4px 7px 4px 5px;font-size:12px;font-weight:600;color:white}
-.user-chip.visible{display:inline-flex}
-.user-chip .user-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#6488ff,#a46bf0);display:grid;place-items:center;font-size:11px;overflow:hidden}
-.user-chip .user-avatar img{width:100%;height:100%;object-fit:cover}
-.user-chip .logout-btn{border:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.24);color:#dfe3ff;border-radius:999px;padding:5px 9px;font-size:11px;cursor:pointer}
-.mobile-tabs{display:none}
-.sidebar-left,.sidebar-right{min-height:0;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;background:rgba(8,10,24,.66);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);scrollbar-width:thin;scrollbar-color:rgba(143,155,222,.25) transparent}
-.sidebar-left{grid-column:1;grid-row:2;border-right:1px solid var(--line)}
-.sidebar-right{grid-column:3;grid-row:2;border-left:1px solid var(--line)}
-.panel-section{padding:21px 17px;border-bottom:1px solid rgba(190,198,255,.09)}
-.panel-title{font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#9da8d4;margin-bottom:14px}
-.mode-switch{display:flex;flex-direction:column;gap:7px}
-.mode-switch button{position:relative;display:flex;align-items:center;gap:10px;width:100%;border:1px solid transparent;background:rgba(255,255,255,.035);color:#c4cbe7;border-radius:14px;padding:12px 13px;cursor:pointer;font-size:13px;font-weight:600;text-align:left;transition:background .2s,border-color .2s,transform .2s}
-.mode-switch button:hover{background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.09);transform:translateX(2px)}
-.mode-switch button.active{background:linear-gradient(110deg,rgba(86,123,255,.2),rgba(153,95,255,.15));border-color:rgba(126,147,255,.32);color:#fff;box-shadow:inset 0 1px rgba(255,255,255,.08),0 8px 25px rgba(55,67,160,.12)}
-.status-pill{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-size:11px;color:#c7f5e5;padding:7px 11px;border-radius:999px;background:rgba(50,205,151,.09);border:1px solid rgba(76,220,170,.15)}
-.status-dot{width:6px;height:6px;border-radius:50%;background:#57e4ae;box-shadow:0 0 10px #57e4ae}
-.mentor-list,.prompt-bank,.memory-list{display:flex;flex-direction:column;gap:8px}
-.mentor-item,.memory-item{border:1px solid rgba(190,198,255,.11);border-radius:14px;padding:11px 12px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));font-size:12px;color:#c4cbe4;line-height:1.55}
-.prompt-item button{display:block;width:100%;border:1px solid rgba(190,198,255,.1);background:rgba(255,255,255,.035);color:#dce1fa;text-align:left;cursor:pointer;padding:11px 12px;border-radius:13px;font-size:12px;line-height:1.4;transition:.2s}
-.prompt-item button:hover{border-color:rgba(127,151,255,.38);background:rgba(104,129,255,.1);transform:translateY(-1px)}
-.card-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.card-actions button,.import-btn{border:1px solid rgba(144,160,255,.24);color:white;background:linear-gradient(110deg,rgba(82,119,255,.85),rgba(145,91,238,.85));border-radius:999px;padding:9px 13px;cursor:pointer;font-size:11px;font-weight:700;box-shadow:0 6px 20px rgba(89,101,224,.18)}
-.import-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center}
-.import-btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.main-chat{grid-column:2;grid-row:2;min-width:0;min-height:0;display:flex;flex-direction:column;position:relative;background:radial-gradient(ellipse at 50% 0%,rgba(79,98,214,.07),transparent 55%)}
-.chat{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:30px clamp(18px,4vw,62px);display:flex;flex-direction:column;gap:19px;scrollbar-width:thin;scrollbar-color:rgba(143,155,222,.25) transparent}
-.chat:empty:before{content:"Üdv újra itt!\A Miben segíthetek ma?";white-space:pre-line;display:block;text-align:center;margin:auto auto 0;padding:0 12px 10px;color:#f5f6ff;font-size:clamp(27px,3.2vw,42px);font-weight:700;letter-spacing:-.055em;line-height:1.18;background:linear-gradient(100deg,#fff 10%,#cbd7ff 55%,#c5a5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.chat:empty:after{content:"Kérdezz, tanulj, kutass vagy alkoss a VilmosGPT-vel.";display:block;text-align:center;margin:0 auto auto;color:#929bbb;font-size:13px;letter-spacing:.01em}
-.message{display:flex;gap:10px;align-items:flex-end;max-width:920px;width:100%;margin:0 auto}
-.message.user{justify-content:flex-end}
-.avatar{width:34px;height:34px;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:10px;flex-shrink:0;border:1px solid rgba(255,255,255,.12);box-shadow:0 5px 18px rgba(0,0,0,.18)}
-.message.bot .avatar{background:linear-gradient(145deg,#5b8dff,#9a5ce8);color:white;box-shadow:0 0 24px rgba(111,116,255,.2)}
-.message.user .avatar{background:linear-gradient(145deg,#293b85,#6d48b5);color:white}
-.message.system .avatar{background:rgba(52,211,153,.14);color:#a7f3d0}
-.bubble{max-width:min(82%,760px);padding:14px 17px;border-radius:19px 19px 19px 6px;line-height:1.62;word-wrap:break-word;white-space:pre-wrap;font-size:14px;background:linear-gradient(145deg,rgba(23,27,54,.92),rgba(14,17,36,.92));border:1px solid rgba(190,198,255,.13);color:#e7eaff;box-shadow:0 12px 32px rgba(0,0,0,.12)}
-.message.user .bubble{background:linear-gradient(125deg,#526fe0,#7652c8 68%,#9455bc);color:white;border:1px solid rgba(255,255,255,.16);border-radius:19px 19px 6px 19px;box-shadow:0 9px 28px rgba(92,83,205,.2)}
-.message.system .bubble{background:rgba(52,211,153,.08);color:#d5ffed;border-color:rgba(87,224,177,.2)}
-.message.typing .bubble{color:#aeb8db;font-style:italic}
-.bubble.markdown{white-space:normal;line-height:1.7}
-.bubble.markdown p+p{margin-top:10px}
-.bubble.markdown h1,.bubble.markdown h2,.bubble.markdown h3{margin:14px 0 7px;letter-spacing:-.03em}
-.bubble.markdown ul,.bubble.markdown ol{padding-left:22px;margin:8px 0}
-.bubble.markdown a{color:#9fc3ff;text-decoration:underline;text-underline-offset:3px}
-.bubble.markdown code{font-family:ui-monospace,SFMono-Regular,monospace;background:rgba(130,148,255,.13);border:1px solid rgba(130,148,255,.12);border-radius:6px;padding:2px 5px;font-size:.9em}
-.bubble.markdown pre{overflow:auto;max-width:100%;margin:10px 0;padding:14px;border:1px solid rgba(180,190,255,.12);border-radius:12px;background:#070a18}
-.composer-wrap{flex:0 0 auto;padding:16px clamp(14px,3.4vw,48px) max(16px,env(safe-area-inset-bottom,16px));border-top:1px solid rgba(190,198,255,.1);background:linear-gradient(180deg,rgba(8,10,24,.62),rgba(7,8,20,.94));backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
-.composer{display:flex;gap:9px;align-items:flex-end;max-width:920px;margin:0 auto;padding:8px;border:1px solid rgba(174,185,255,.19);border-radius:23px;background:linear-gradient(145deg,rgba(23,27,55,.94),rgba(12,15,34,.97));box-shadow:0 12px 42px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.06);transition:border-color .2s,box-shadow .2s}
-.composer:focus-within{border-color:rgba(128,151,255,.56);box-shadow:0 0 0 4px rgba(104,127,255,.09),0 14px 42px rgba(0,0,0,.28)}
-.composer textarea#input,.composer #input{flex:1;min-width:0;padding:11px 13px;border:0;border-radius:15px;outline:none;font-size:14px;background:transparent;color:#f6f7ff;font-family:inherit;line-height:1.5;resize:none;overflow-y:auto;min-height:44px;max-height:calc(1.5em * 5 + 22px);height:44px}
-.composer textarea#input::placeholder,.composer #input::placeholder{color:#7f89ad}
-.composer textarea#input:focus{box-shadow:none;border:0}
-.composer button{border:1px solid transparent;border-radius:999px;padding:12px 17px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;transition:transform .2s,filter .2s}
-.composer button:hover{transform:translateY(-1px);filter:brightness(1.1)}
-#send{background:linear-gradient(110deg,#5b83ff,#9660ef 72%,#b45bd6);color:white;box-shadow:0 6px 22px rgba(100,105,240,.3)}
-#reset{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.1);color:#aeb7d7}
-.hint{color:#737eaa;font-size:10px;margin-top:9px;text-align:center;letter-spacing:.02em}
-.sidebar-left.visible,.sidebar-right.visible{display:flex}
-.auth-overlay{display:none;position:fixed;inset:0;background:rgba(3,4,13,.76);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);z-index:100;align-items:center;justify-content:center;padding:18px}
-.auth-overlay.open{display:flex}
-.auth-modal-wrap{position:relative;width:min(420px,100%);animation:modalIn .28s ease both}
-@keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-.auth-modal{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(21,25,53,.98),rgba(9,12,29,.98));border:1px solid rgba(190,198,255,.2);border-radius:27px;padding:30px;color:#f8f9ff;box-shadow:0 30px 100px rgba(0,0,0,.55),0 0 70px rgba(99,90,235,.12)}
-.auth-modal:before{content:"";position:absolute;top:-130px;left:15%;width:70%;height:180px;background:rgba(108,116,255,.22);filter:blur(65px);pointer-events:none}
-.auth-logo-wrap{display:flex;justify-content:center;margin-bottom:16px;position:relative}
-.auth-logo{width:66px;height:66px;border-radius:22px;object-fit:cover;background:linear-gradient(135deg,#6688ff,#a967ec);padding:2px;box-shadow:0 0 35px rgba(116,112,255,.28)}
-.auth-modal h2{font-size:23px;text-align:center;margin-bottom:7px;letter-spacing:-.04em}
-.auth-modal>p{color:#a1a9c8;font-size:13px;text-align:center;margin-bottom:19px}
-.auth-close{position:absolute;top:11px;right:13px;z-index:2;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#cbd2f0;width:34px;height:34px;border-radius:50%;font-size:21px;cursor:pointer}
-#google-btn-slot{display:flex;justify-content:center;min-height:42px;margin-bottom:9px}
-.btn-facebook,.btn-apple{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:12px 16px;font-size:13px;font-weight:650;cursor:pointer;margin-bottom:9px;transition:.2s}
-.btn-facebook{background:#2469ce;color:#fff}.btn-apple{background:#f7f7fa;color:#111;margin-bottom:5px}
-.btn-facebook:hover,.btn-apple:hover{transform:translateY(-1px);filter:brightness(1.08)}
-.auth-divider{display:flex;align-items:center;gap:10px;color:#818bad;font-size:11px;margin:15px 0}
-.auth-divider:before,.auth-divider:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.12)}
-.auth-modal input{width:100%;padding:12px 14px;border-radius:13px;border:1px solid rgba(190,198,255,.14);background:rgba(5,7,20,.7);color:#f8fafc;font-size:13px;margin-bottom:9px;outline:none}
-.auth-modal input:focus{border-color:rgba(127,151,255,.58);box-shadow:0 0 0 3px rgba(104,127,255,.1)}
-.auth-actions{display:flex;gap:9px;margin-top:4px}
-.auth-actions button{flex:1;border:1px solid transparent;border-radius:13px;padding:12px;font-weight:700;font-size:12px;cursor:pointer}
-.auth-primary{background:linear-gradient(110deg,#5c83ff,#9560ed);color:white;box-shadow:0 7px 22px rgba(91,109,240,.22)}
-.auth-secondary{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)!important;color:#dfe4ff}
-.fundraiser-panel{padding:18px 15px 20px;border-top:1px solid rgba(190,198,255,.09);background:transparent}
-.fundraiser-panel .panel-title{margin-bottom:12px}
-.fundraiser-widget{position:relative;width:100%;height:360px;overflow:hidden;border-radius:17px;background:#101329;border:1px solid rgba(190,198,255,.13);box-shadow:0 12px 30px rgba(0,0,0,.16)}
-.fundraiser-widget iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-@media(min-width:1500px){.app{grid-template-columns:280px minmax(0,1fr) 320px}.header{padding-left:32px;padding-right:32px}.chat{padding-left:clamp(35px,5vw,90px);padding-right:clamp(35px,5vw,90px)}}
-@media(max-width:960px){
-  .app{display:flex;flex-direction:column;grid-template-columns:none;grid-template-rows:none}
-  .header{flex:0 0 auto;min-height:66px;padding:8px 15px;padding-top:max(8px,env(safe-area-inset-top,8px))}
-  .header-logo{width:37px;height:37px;min-width:37px;border-radius:13px}
-  .header h1{font-size:17px;max-width:42vw}
-  .header-actions{gap:7px}
-  .btn-google{padding:8px 11px;font-size:11px}
-  .btn-google span.label{display:none}
-  .btn-google:before{font-size:16px}
-  #theme-toggle{width:37px;height:37px}
-  .mobile-tabs{display:flex;flex:0 0 auto;gap:7px;padding:8px 12px;background:rgba(7,8,20,.76);border-bottom:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-  .mobile-tabs button{flex:1;min-width:0;border:1px solid rgba(190,198,255,.13);background:rgba(255,255,255,.035);color:#aeb7d6;border-radius:999px;padding:9px 5px;font-size:11px;font-weight:650;cursor:pointer;white-space:nowrap}
-  .mobile-tabs button.active{background:linear-gradient(105deg,rgba(86,123,255,.27),rgba(153,95,255,.22));color:white;border-color:rgba(135,153,255,.38);box-shadow:0 5px 18px rgba(82,89,210,.13)}
-  .main-chat{flex:1 1 auto;min-height:0}
-  .sidebar-left,.sidebar-right{display:none;position:fixed;inset:0;z-index:25;overflow-y:auto;padding-top:max(112px,calc(env(safe-area-inset-top,0px) + 108px));padding-bottom:env(safe-area-inset-bottom,14px);background:rgba(7,9,23,.97);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:0}
-  .sidebar-left.visible,.sidebar-right.visible{display:flex}
-  .sidebar-left .panel-section,.sidebar-right .panel-section{padding:18px 17px}
-  .chat{padding:23px 15px}
-  .bubble{max-width:88%;font-size:13px;padding:12px 14px}
-  .avatar{width:30px;height:30px;border-radius:11px}
-  .composer-wrap{padding:10px 12px max(11px,env(safe-area-inset-bottom,11px))}
-  .composer{gap:6px;padding:6px;border-radius:20px}
-  .composer textarea#input,.composer #input{font-size:14px;padding:10px 9px}
-  .composer button{padding:11px 12px;font-size:11px}
-  .hint{font-size:9px;margin-top:7px}
-  .fundraiser-widget{height:340px}
-}
-@media(max-width:520px){
-  .header{gap:8px;padding-left:12px;padding-right:11px}
-  .header-left{gap:9px}
-  .header h1{font-size:15px;max-width:38vw}
-  .user-chip{gap:5px;font-size:10px;padding-right:5px}
-  .user-chip .user-avatar{width:26px;height:26px}
-  .user-chip .logout-btn{padding:4px 6px;font-size:10px}
-  .mobile-tabs{padding:7px 10px;gap:6px}
-  .mobile-tabs button{padding:9px 3px;font-size:10px}
-  .chat{gap:14px;padding:17px 11px}
-  .bubble{max-width:calc(100% - 38px);font-size:13px}
-  .message{gap:7px}
-  .avatar{width:28px;height:28px}
-  .composer-wrap{padding-left:9px;padding-right:9px}
-  .composer{gap:4px}
-  .composer textarea#input,.composer #input{min-height:42px;height:42px;padding-left:9px;padding-right:6px;font-size:13px}
-  .composer button{padding:10px 10px;font-size:10px}
-  #reset{padding-left:9px;padding-right:9px}
-  .auth-modal{padding:25px 20px;border-radius:23px}
-}
+html,body{height:100%;width:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 48% -15%,rgba(92,105,255,.19),transparent 48%),radial-gradient(ellipse at 95% 100%,rgba(160,94,255,.09),transparent 38%);z-index:0}
+button,input,textarea{font:inherit}button{color:inherit}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #9aaaff;outline-offset:3px}
+.app{position:relative;z-index:1;display:grid;grid-template-columns:252px minmax(0,1fr) 278px;grid-template-rows:72px minmax(0,1fr);height:100dvh;width:100%;overflow:hidden}
+.header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:0 25px;background:rgba(9,10,17,.88);border-bottom:1px solid var(--line);z-index:30}
+.header-left{display:flex;align-items:center;gap:12px;min-width:0}.header-logo{width:39px;height:39px;min-width:39px;border-radius:13px;object-fit:cover;background:#171b31;padding:2px}
+.header h1{font:700 18px 'Space Grotesk',sans-serif;letter-spacing:-.7px}.header h1:after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 2px 7px;border-radius:50%;background:#91a1ff;box-shadow:0 0 12px #91a1ff}
+.header-actions{display:flex;align-items:center;gap:9px}#theme-toggle,.btn-google{height:39px;border:1px solid var(--line);background:#ffffff08;border-radius:12px;cursor:pointer;transition:.2s}
+#theme-toggle{width:39px}.btn-google{padding:0 15px;font-size:12px;font-weight:700}.btn-google:hover,#theme-toggle:hover{background:#ffffff12;border-color:#a5afff55}
+.user-chip{display:none;align-items:center;gap:8px;background:#ffffff09;border:1px solid var(--line);border-radius:12px;padding:4px 7px;font-size:12px}.user-chip.visible{display:inline-flex}.user-avatar{width:28px;height:28px;border-radius:9px;background:#6579dc;display:grid;place-items:center;overflow:hidden}.user-avatar img{width:100%;height:100%;object-fit:cover}.logout-btn{border:0;background:#ffffff12;border-radius:8px;padding:6px 8px;font-size:10px;cursor:pointer}
+.mobile-tabs{display:none}.sidebar-left,.sidebar-right{min-height:0;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;background:rgba(13,15,24,.76);scrollbar-width:thin;scrollbar-color:#33384c transparent}
+.sidebar-left{grid-column:1;grid-row:2;border-right:1px solid var(--line)}.sidebar-right{grid-column:3;grid-row:2;border-left:1px solid var(--line)}
+.panel-section{padding:21px 16px;border-bottom:1px solid var(--line)}.panel-title{font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#7f879f;margin-bottom:14px}
+.mode-switch,.mentor-list,.prompt-bank,.memory-list{display:flex;flex-direction:column;gap:7px}
+.mode-switch button{width:100%;display:flex;align-items:center;gap:11px;text-align:left;border:1px solid transparent;border-radius:11px;background:transparent;color:#aeb3c5;padding:11px 12px;font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
+.mode-switch button:hover{background:#ffffff08;color:#fff}.mode-switch button.active{background:linear-gradient(100deg,#6679db25,#9b75e522);border-color:#9baaff2c;color:#fff}
+.status-pill{display:inline-flex;align-items:center;gap:7px;margin-top:13px;padding:7px 10px;border-radius:8px;background:#8de4d00d;border:1px solid #8de4d01c;color:#9be5d2;font-size:10px}.status-dot{width:6px;height:6px;border-radius:50%;background:#8de4d0;box-shadow:0 0 9px #8de4d0}
+.mentor-item,.memory-item{padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#ffffff04;color:#aeb4c8;font-size:11px;line-height:1.55}
+.prompt-item button{width:100%;padding:11px 12px;text-align:left;border:1px solid var(--line);border-radius:11px;background:#ffffff04;color:#cbd0df;font-size:11px;line-height:1.5;cursor:pointer;transition:.2s}.prompt-item button:hover{background:#8999ff12;border-color:#8999ff44;color:white}
+.main-chat{grid-column:2;grid-row:2;min-width:0;min-height:0;display:flex;flex-direction:column;position:relative}
+.chat{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:32px clamp(18px,4vw,70px);display:flex;flex-direction:column;gap:20px;scrollbar-width:thin;scrollbar-color:#33384c transparent}
+.chat:empty:before{content:"A gondolatból\A megoldás lesz.";white-space:pre-line;display:block;text-align:center;margin:auto auto 0;padding:0 12px 12px;font:700 clamp(34px,4.2vw,56px)/1.08 'Space Grotesk',sans-serif;letter-spacing:-2.8px;background:linear-gradient(110deg,#fff 20%,#b7c1ff 62%,#c5a5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chat:empty:after{content:"Szia! VilmosGPT vagyok. Miben segíthetek ma?";display:block;text-align:center;margin:0 auto auto;color:#9298ad;font-size:13px}
+.message{display:flex;gap:10px;align-items:flex-end;max-width:880px;width:100%;margin:0 auto}.message.user{justify-content:flex-end}
+.avatar{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:10px;flex-shrink:0;border:1px solid #ffffff15}.message.bot .avatar{background:linear-gradient(145deg,#7185f0,#a17de4)}.message.user .avatar{background:#242d50}.message.system .avatar{background:#17483d;color:#a8f3d9}
+.bubble{max-width:min(82%,740px);padding:14px 17px;border-radius:16px 16px 16px 5px;line-height:1.68;word-wrap:break-word;white-space:pre-wrap;font-size:13px;background:#151824;border:1px solid var(--line);color:#e4e7f1}
+.message.user .bubble{background:linear-gradient(120deg,#596cc5,#7857b1);color:white;border-color:#ffffff20;border-radius:16px 16px 5px 16px}.message.system .bubble{background:#12352d;color:#d4ffef;border-color:#8de4d033}.message.typing .bubble{color:#aab1c8;font-style:italic}
+.bubble.markdown{white-space:normal}.bubble.markdown p+p{margin-top:10px}.bubble.markdown h1,.bubble.markdown h2,.bubble.markdown h3{margin:14px 0 7px}.bubble.markdown ul,.bubble.markdown ol{padding-left:22px;margin:8px 0}.bubble.markdown a{color:#aabaff}.bubble.markdown code{background:#8494ff18;border:1px solid #8494ff20;border-radius:5px;padding:2px 5px;font-family:ui-monospace,monospace}.bubble.markdown pre{overflow:auto;max-width:100%;margin:10px 0;padding:14px;border:1px solid var(--line);border-radius:10px;background:#090b12}
+.composer-wrap{flex:0 0 auto;padding:15px clamp(14px,3.5vw,55px) max(16px,env(safe-area-inset-bottom,16px));background:linear-gradient(180deg,transparent,rgba(8,9,16,.96) 24%);}.composer{display:flex;gap:8px;align-items:flex-end;max-width:880px;margin:0 auto;padding:7px;border:1px solid #ffffff1b;border-radius:18px;background:#151824;box-shadow:0 14px 45px #0005;transition:.2s}.composer:focus-within{border-color:#94a4ff70;box-shadow:0 0 0 3px #8999ff12,0 14px 45px #0005}
+.composer textarea#input,.composer #input{flex:1;min-width:0;padding:11px 12px;border:0;border-radius:12px;outline:none;font-size:13px;background:transparent;color:#f6f7ff;line-height:1.5;resize:none;overflow-y:auto;min-height:43px;max-height:calc(1.5em * 5 + 22px);height:43px}.composer textarea#input::placeholder{color:#777f96}
+.composer button{border:0;border-radius:11px;padding:12px 16px;font-weight:700;font-size:11px;cursor:pointer;white-space:nowrap;transition:.2s}.composer button:hover{transform:translateY(-1px);filter:brightness(1.1)}#send{background:#8d9cff;color:#111426}#reset{background:#ffffff0b;border:1px solid var(--line);color:#aeb5c9}
+.hint{color:#626b82;font-size:10px;margin-top:9px;text-align:center}.sidebar-left.visible,.sidebar-right.visible{display:flex}
+.card-actions{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}.card-actions button,.import-btn{border:1px solid #9aaaff30;color:#dce1ff;background:#8999ff16;border-radius:9px;padding:8px 11px;cursor:pointer;font-size:10px;font-weight:700}.import-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center}.import-btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.fundraiser-panel{padding:18px 15px 20px}.fundraiser-widget{position:relative;width:100%;height:330px;overflow:hidden;border-radius:12px;background:#101329;border:1px solid var(--line)}.fundraiser-widget iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.auth-overlay{display:none;position:fixed;inset:0;background:#05060bd9;backdrop-filter:blur(16px);z-index:100;align-items:center;justify-content:center;padding:18px}.auth-overlay.open{display:flex}.auth-modal-wrap{position:relative;width:min(420px,100%);animation:modalIn .25s ease both}@keyframes modalIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.auth-modal{position:relative;overflow:hidden;background:#151824;border:1px solid #ffffff20;border-radius:22px;padding:29px;color:#f8f9ff;box-shadow:0 30px 100px #0009}.auth-logo-wrap{display:flex;justify-content:center;margin-bottom:15px}.auth-logo{width:60px;height:60px;border-radius:17px;object-fit:cover;background:#242a4a;padding:2px}.auth-modal h2{font:700 24px 'Space Grotesk',sans-serif;text-align:center;margin-bottom:7px}.auth-modal>p{color:#a1a9c0;font-size:12px;text-align:center;margin-bottom:19px}.auth-close{position:absolute;top:10px;right:12px;z-index:2;border:1px solid var(--line);background:#ffffff0b;color:#cbd2f0;width:32px;height:32px;border-radius:9px;font-size:20px;cursor:pointer}
+#google-btn-slot{display:flex;justify-content:center;min-height:42px;margin-bottom:9px}.btn-facebook,.btn-apple{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:1px solid #ffffff18;border-radius:11px;padding:12px 16px;font-size:12px;font-weight:650;cursor:pointer;margin-bottom:9px}.btn-facebook{background:#2469ce;color:#fff}.btn-apple{background:#f7f7fa;color:#111;margin-bottom:5px}.auth-divider{display:flex;align-items:center;gap:10px;color:#818bad;font-size:10px;margin:15px 0}.auth-divider:before,.auth-divider:after{content:"";flex:1;height:1px;background:#ffffff1a}
+.auth-modal input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #ffffff1c;background:#0c0e17;color:#f8fafc;font-size:12px;margin-bottom:9px;outline:none}.auth-actions{display:flex;gap:9px;margin-top:4px}.auth-actions button{flex:1;border:1px solid transparent;border-radius:10px;padding:12px;font-weight:700;font-size:11px;cursor:pointer}.auth-primary{background:#8d9cff;color:#111426}.auth-secondary{background:#ffffff0b;border-color:#ffffff15!important;color:#dfe4ff}
+@media(min-width:1500px){.app{grid-template-columns:275px minmax(0,1fr) 300px}.header{padding:0 32px}}
+@media(max-width:980px){.app{display:flex;flex-direction:column}.header{flex:0 0 auto;min-height:65px;padding:8px 15px}.header-logo{width:36px;height:36px;min-width:36px}.header h1{font-size:16px}.btn-google{padding:0 12px;font-size:11px}.mobile-tabs{display:flex;flex:0 0 auto;gap:7px;padding:8px 12px;background:#0c0e17;border-bottom:1px solid var(--line)}.mobile-tabs button{flex:1;border:1px solid var(--line);background:#ffffff05;color:#aeb7d6;border-radius:9px;padding:9px 5px;font-size:11px;font-weight:650;cursor:pointer}.mobile-tabs button.active{background:#8999ff1a;color:white;border-color:#8999ff44}.main-chat{flex:1;min-height:0}.sidebar-left,.sidebar-right{display:none;position:fixed;inset:0;z-index:25;overflow-y:auto;padding-top:max(105px,calc(env(safe-area-inset-top,0px) + 100px));padding-bottom:env(safe-area-inset-bottom,14px);background:#0b0d16f7;border:0}.sidebar-left.visible,.sidebar-right.visible{display:flex}.chat{padding:23px 15px}.bubble{max-width:88%;font-size:13px}.composer-wrap{padding:10px 12px max(11px,env(safe-area-inset-bottom,11px))}.composer{gap:6px}.composer button{padding:11px 12px;font-size:10px}.fundraiser-widget{height:300px}}
+@media(max-width:520px){.header{padding-left:12px;padding-right:11px}.header h1{font-size:15px}.user-chip{gap:5px;font-size:10px}.user-chip .logout-btn{padding:4px 6px;font-size:10px}.mobile-tabs{padding:7px 10px;gap:6px}.mobile-tabs button{font-size:10px}.chat{gap:14px;padding:17px 11px}.chat:empty:before{font-size:39px;letter-spacing:-2px}.bubble{max-width:calc(100% - 35px);font-size:13px;padding:12px 13px}.message{gap:7px}.avatar{width:28px;height:28px}.composer-wrap{padding-left:9px;padding-right:9px}.composer{gap:4px}.composer textarea#input{padding-left:9px;padding-right:6px;font-size:13px}.composer button{padding:10px 10px;font-size:10px}#reset{padding-left:9px;padding-right:9px}.auth-modal{padding:25px 20px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-  <div class="app">
-    <header class="header">
-      <div class="header-left">
-        <img class="header-logo" src="logo.svg?v=7" alt="VilmosGPT" width="36" height="36" />
-        <h1>VilmosGPT 0.4</h1>
-      </div>
-      <div class="header-actions">
-        <div class="user-chip" id="user-chip">
-          <div class="user-avatar" id="user-avatar">?</div>
-          <span id="user-name">Felhasználó</span>
-          <button class="logout-btn" id="logout-btn" type="button">Kilépés</button>
-        </div>
-        <button class="btn-google" id="login-btn" type="button" title="Bejelentkezés">
-          <span class="label">Bejelentkezés</span>
-        </button>
-        <button id="theme-toggle" title="Téma">☀️</button>
-      </div>
-    </header>
-    <div class="mobile-tabs" id="mobile-tabs">
-      <button data-panel="left">Módok</button>
-      <button data-panel="chat" class="active">Chat</button>
-      <button data-panel="right">Kérdések</button>
-    </div>
-    <aside class="sidebar-left" id="sidebar-left">
-      <div class="panel-section">
-        <div class="panel-title">AI módok</div>
-        <div class="mode-switch" id="mode-switch">
-          <button class="mode active" data-mode="learn">📚 Tanulás</button>
-          <button class="mode" data-mode="research">🔍 Kutatás</button>
-          <button class="mode" data-mode="practice">✏️ Gyakorlás</button>
-          <button class="mode" data-mode="creative">✨ Kreatív</button>
-        </div>
-        <div class="status-pill"><span class="status-dot"></span> Aktív: <span id="mode-label">Tanulás</span></div>
-      </div>
-      <div class="panel-section">
-        <div class="panel-title">Mentor tippek</div>
-        <div id="mentor-list" class="mentor-list"></div>
-      </div>
-    </aside>
-    <main class="main-chat" id="main-chat">
-      <div class="chat" id="chat"></div>
-      <div class="composer-wrap">
-        <div class="composer">
-          <textarea id="input" rows="1" placeholder="Írd be a kérdésed..." autocomplete="off"></textarea>
-          <button id="send">Küldés</button>
-          <button id="reset">Töröl</button>
-        </div>
-        <div class="hint">Enter = küldés · Shift+Enter = új sor</div>
-      </div>
-    </main>
-    <aside class="sidebar-right" id="sidebar-right">
-      <div class="panel-section">
-        <div class="panel-title">Gyors kérdések</div>
-        <div id="prompt-bank" class="prompt-bank"></div>
-      </div>
-      <div class="panel-section">
-        <div class="panel-title">Mentett ismeretek</div>
-        <div id="memory-list" class="memory-list"></div>
-        <div class="card-actions">
-          <button id="export-memory">Mentés</button>
-          <label class="import-btn"><input type="file" id="import-memory" accept="application/json" />Betöltés</label>
-        </div>
-      </div>
-
-      <div class="panel-section fundraiser-panel">
-        <div class="panel-title">Támogatás / Adomány</div>
-        <div class="fundraiser-widget">
-          <iframe src="https://4fund.com/hzr2ex/widget/13" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
-        </div>
-      </div>
-    </aside>
-  </div>
-  <div class="auth-overlay" id="auth-overlay">
-    <div class="auth-modal-wrap">
-      <button class="auth-close" id="auth-close" type="button">×</button>
-      <div class="auth-modal">
-        <div class="auth-logo-wrap"><img class="auth-logo" src="logo.svg?v=7" alt="VilmosGPT" width="72" height="72" /></div>
-        <h2>Bejelentkezés</h2>
-        <p>Google, Facebook, Apple vagy név.</p>
-        <div id="google-btn-slot"></div>
-        <button class="btn-facebook" id="facebook-login-btn" type="button">Folytatás Facebookkal</button>
-        <button class="btn-apple" id="apple-login-btn" type="button">Folytatás Apple-lel</button>
-        <div class="auth-divider">vagy</div>
-        <input id="auth-name" type="text" placeholder="A neved" maxlength="40" />
-        <input id="auth-email" type="email" placeholder="Email (opcionális)" maxlength="80" />
-        <div class="auth-actions">
-          <button class="auth-secondary" id="auth-cancel" type="button">Mégse</button>
-          <button class="auth-primary" id="auth-local" type="button">Belépés</button>
-        </div>
-      </div>
-    </div>
-  </div>
+<div class="app">
+<header class="header">
+ <div class="header-left"><img class="header-logo" src="logo.svg?v=8" alt="VilmosGPT" width="36" height="36"><h1>VilmosGPT <span style="font-size:10px;color:#8992ad;font-weight:500;letter-spacing:0">/ PERSONAL AI</span></h1></div>
+ <div class="header-actions">
+  <div class="user-chip" id="user-chip"><div class="user-avatar" id="user-avatar">?</div><span id="user-name">Felhasználó</span><button class="logout-btn" id="logout-btn" type="button">Kilépés</button></div>
+  <button class="btn-google" id="login-btn" type="button" title="Bejelentkezés"><span class="label">Bejelentkezés</span></button>
+  <button id="theme-toggle" title="Téma" aria-label="Téma váltása">◐</button>
+ </div>
+</header>
+<div class="mobile-tabs" id="mobile-tabs"><button data-panel="left">Funkciók</button><button data-panel="chat" class="active">Beszélgetés</button><button data-panel="right">Eszközök</button></div>
+<aside class="sidebar-left" id="sidebar-left">
+ <div class="panel-section"><div class="panel-title">Munkamód</div><div class="mode-switch" id="mode-switch">
+ <button class="mode active" data-mode="learn">📚　Tanulás</button><button class="mode" data-mode="research">⌕　Kutatás</button><button class="mode" data-mode="practice">✎　Gyakorlás</button><button class="mode" data-mode="creative">✧　Kreatív</button></div>
+ <div class="status-pill"><span class="status-dot"></span> Aktív mód: <span id="mode-label">Tanulás</span></div></div>
+ <div class="panel-section"><div class="panel-title">Mentor üzenetek</div><div id="mentor-list" class="mentor-list"></div></div>
+</aside>
+<main class="main-chat" id="main-chat"><div class="chat" id="chat"></div><div class="composer-wrap"><div class="composer"><textarea id="input" rows="1" placeholder="Kérdezz bármit…" autocomplete="off"></textarea><button id="send">Küldés ↗</button><button id="reset">Új chat</button></div><div class="hint">Enter · küldés　 /　 Shift + Enter · új sor</div></div></main>
+<aside class="sidebar-right" id="sidebar-right">
+ <div class="panel-section"><div class="panel-title">Kezdéshez ötletek</div><div id="prompt-bank" class="prompt-bank"></div></div>
+ <div class="panel-section"><div class="panel-title">Saját tudástár</div><div id="memory-list" class="memory-list"></div><div class="card-actions"><button id="export-memory">Exportálás</button><label class="import-btn"><input type="file" id="import-memory" accept="application/json">Importálás</label></div></div>
+ <div class="panel-section fundraiser-panel"><div class="panel-title">Támogasd a projektet</div><div class="fundraiser-widget"><iframe src="https://4fund.com/hzr2ex/widget/13" frameborder="0" scrolling="no" allowtransparency="true"></iframe></div></div>
+</aside>
+</div>
+<div class="auth-overlay" id="auth-overlay"><div class="auth-modal-wrap"><button class="auth-close" id="auth-close" type="button">×</button><div class="auth-modal">
+<div class="auth-logo-wrap"><img class="auth-logo" src="logo.svg?v=8" alt="VilmosGPT" width="72" height="72"></div><h2>Üdv a VilmosGPT-ben</h2><p>Jelentkezz be, hogy folytathasd.</p><div id="google-btn-slot"></div><button class="btn-facebook" id="facebook-login-btn" type="button">Folytatás Facebookkal</button><button class="btn-apple" id="apple-login-btn" type="button">Folytatás Apple-lel</button><div class="auth-divider">vagy névvel</div><input id="auth-name" type="text" placeholder="A neved" maxlength="40"><input id="auth-email" type="email" placeholder="Email (opcionális)" maxlength="80"><div class="auth-actions"><button class="auth-secondary" id="auth-cancel" type="button">Mégse</button><button class="auth-primary" id="auth-local" type="button">Belépés</button></div>
+</div></div></div>
   <script>
     const GOOGLE_CLIENT_ID = '906956499349-fuqvjroddnh5fsi6tt6s9e21vd9qfq93.apps.googleusercontent.com';
     const FB_APP_ID = window.VILMOS_FB_APP_ID || '';
